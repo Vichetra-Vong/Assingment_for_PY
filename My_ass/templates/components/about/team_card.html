@@ -1,11 +1,7 @@
 {% load static %}
 <div class="team-card">
   <div class="team-img-box">
-    {% if member.is_external %}
-    <img src="{{ member.image }}" alt="{{ member.name }}" />
-    {% else %}
     <img src="{% static member.image %}" alt="{{ member.name }}" />
-    {% endif %}
   </div>
   <div class="team-info">
     <h3 class="team-name">{{ member.name }}</h3>

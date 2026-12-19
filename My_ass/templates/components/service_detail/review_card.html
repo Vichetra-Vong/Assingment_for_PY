@@ -1,14 +1,14 @@
 {% load static %}
 <article class="review-item">
   <img
-    src="{% static review.avatar %}"
-    alt="{{ review.name }}"
+    src="{% static review.author_avatar %}"
+    alt="{{ review.author_name }}"
     class="reviewer-avatar"
   />
   <div class="review-content">
     <div class="review-top">
-      <strong>{{ review.name }}</strong>
-      <span class="review-stars">{{ review.stars }} ⭐</span>
+      <strong>{{ review.author_name }}</strong>
+      <span class="review-stars">{{ review.rating }}.0 ⭐</span>
     </div>
     <p>{{ review.comment }}</p>
   </div>

@@ -8,7 +8,9 @@
     <link rel="icon" href="{% static 'asset/images/logo.jpg' %}" />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
     />
     {% block base_css %}
     <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
@@ -20,6 +22,10 @@
   <body>
     {% block navbar %}
       {% include 'components/navbar.html' %}
+    {% endblock %}
+
+    {% block messages %}
+      {% include 'components/messages.html' %}
     {% endblock %}
 
     {% block header %}{% endblock %}

@@ -8,15 +8,20 @@
   <h1 class="page-title">Create Your Account</h1>
   <p class="page-description">Get connected with trusted local services in Cambodia.</p>
 
+  {% include 'components/messages.html' %}
+
   <div class="account-type">
     <button type="button" class="account-type-button active" onclick="selectRole(this)">Customer</button>
     <button type="button" class="account-type-button" onclick="selectRole(this)">Service Provider</button>
   </div>
 
-  <form action="{% url 'login' %}" method="get">
+  <form action="{% url 'register' %}" method="post">
+    {% csrf_token %}
+    <input type="hidden" id="account-role" name="role" value="Customer" />
+
     <div class="field">
       <label for="fullname">Full Name</label>
-      <input type="text" id="fullname" placeholder="Dara Labey" required />
+      <input type="text" id="fullname" name="fullname" placeholder="Dara Labey" required />
     </div>
 
     <div class="field">
@@ -27,19 +32,19 @@
           <span>+855</span>
           <i class="fa-solid fa-chevron-down"></i>
         </div>
-        <input type="tel" id="phone" placeholder="15 344 983" required />
+        <input type="tel" id="phone" name="phone" placeholder="15 344 983" required />
       </div>
     </div>
 
     <div class="field">
       <label for="email">Email Address</label>
-      <input type="email" id="email" placeholder="yourname@example.com" required />
+      <input type="email" id="email" name="email" placeholder="yourname@example.com" required />
     </div>
 
     <div class="field">
       <label for="password">Password</label>
       <div class="password-field">
-        <input type="password" id="password" placeholder="••••••••" required />
+        <input type="password" id="password" name="password" placeholder="••••••••" required />
         <i class="fa-regular fa-eye-slash show-password" onclick="togglePassword('password', this)"></i>
       </div>
     </div>
@@ -47,7 +52,7 @@
     <div class="field">
       <label for="confirm-password">Confirm Password</label>
       <div class="password-field">
-        <input type="password" id="confirm-password" placeholder="••••••••" required />
+        <input type="password" id="confirm-password" name="confirm_password" placeholder="••••••••" required />
         <i class="fa-regular fa-eye-slash show-password" onclick="togglePassword('confirm-password', this)"></i>
       </div>
     </div>

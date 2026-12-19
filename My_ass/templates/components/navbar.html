@@ -1,5 +1,5 @@
 {% load static %}
-{% with current_url=request.resolver_match.url_name %}
+{% with url_name=request.resolver_match.url_name %}
 <!-- Shared Navbar Component -->
 <nav class="navbar">
   <a href="{% url 'index' %}" class="nav-logo">
@@ -10,40 +10,22 @@
 
   <ul class="nav-menu">
     <li>
-      <a
-        href="{% url 'index' %}"
-        {% if current_url == 'index' %}class="active"{% endif %}
-      >Home</a>
+      <a href="{% url 'index' %}"{% if url_name == 'index' %} class="active"{% endif %}>Home</a>
     </li>
     <li>
-      <a
-        href="{% url 'search' %}"
-        {% if current_url == 'search' or current_url == 'services' or current_url == 'service_detail' or current_url == 'service_detail_slug' or current_url == 'booking' %}class="active"{% endif %}
-      >Find Service</a>
+      <a href="{% url 'search' %}"{% if url_name == 'search' or url_name == 'services' or url_name == 'service_detail' or url_name == 'service_detail_hyphen' or url_name == 'service_detail_slug' or url_name == 'booking' %} class="active"{% endif %}>Find Service</a>
     </li>
     <li>
-      <a
-        href="{% url 'categories' %}"
-        {% if current_url == 'categories' %}class="active"{% endif %}
-      >Categories</a>
+      <a href="{% url 'categories' %}"{% if url_name == 'categories' %} class="active"{% endif %}>Categories</a>
     </li>
     <li>
-      <a
-        href="{% url 'provider' %}"
-        {% if current_url == 'provider' %}class="active"{% endif %}
-      >Become a Provider</a>
+      <a href="{% url 'provider' %}"{% if url_name == 'provider' %} class="active"{% endif %}>Become a Provider</a>
     </li>
     <li>
-      <a
-        href="{% url 'about' %}"
-        {% if current_url == 'about' %}class="active"{% endif %}
-      >About Us</a>
+      <a href="{% url 'about' %}"{% if url_name == 'about' %} class="active"{% endif %}>About Us</a>
     </li>
     <li>
-      <a
-        href="{% url 'contact' %}"
-        {% if current_url == 'contact' %}class="active"{% endif %}
-      >Contact</a>
+      <a href="{% url 'contact' %}"{% if url_name == 'contact' %} class="active"{% endif %}>Contact</a>
     </li>
   </ul>
 
@@ -52,9 +34,14 @@
       <a href="#">KH / EN</a>
     </div>
 
-    <div class="nav-auth">
-      <a href="{% url 'login' %}" class="btn btn-login">Login</a>
-      <a href="{% url 'register' %}" class="btn btn-signup">Sign Up</a>
+    <div class="nav-auth" data-django-auth="true">
+      {% if user.is_authenticated %}
+        <span class="sf-user-badge">👤 {{ user.first_name|default:user.username }}</span>
+        <a href="{% url 'logout' %}" class="btn btn-login">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="btn btn-login">Login</a>
+        <a href="{% url 'register' %}" class="btn btn-signup">Sign Up</a>
+      {% endif %}
     </div>
   </div>
 </nav>

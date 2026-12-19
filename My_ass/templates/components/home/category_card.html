@@ -1,7 +1,7 @@
 {% load static %}
-<a href="{% url 'search' %}?service={{ category.query|urlencode }}" class="category-card">
+<a href="{% url 'search' %}?service={{ category.name|urlencode }}" class="category-card">
   <div class="icon-box">
-    <img src="{% static category.icon %}" alt="{{ category.label }}" />
+    <img src="{% static category.icon %}" alt="{{ category.name }}" />
   </div>
-  <span>{{ category.label }}</span>
+  <span>{{ category.name }}</span>
 </a>

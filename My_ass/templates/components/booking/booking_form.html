@@ -1,5 +1,6 @@
 {% load static %}
-<form id="booking-checkout-form" class="checkout-form">
+<form id="booking-checkout-form" class="checkout-form" action="{% url 'booking' %}" method="post">
+  {% csrf_token %}
   <!-- Card 1: Service & Date/Time -->
   <section class="form-card">
     <div class="card-title-row">

@@ -17,7 +17,8 @@
       </ul>
     </div>
 
-    <form class="provider-form">
+    <form class="provider-form" action="{% url 'provider' %}" method="post">
+      {% csrf_token %}
       <h3>Provider Registration Form</h3>
 
       <div class="form-row">

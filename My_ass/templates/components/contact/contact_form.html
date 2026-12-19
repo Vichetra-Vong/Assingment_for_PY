@@ -1,32 +1,33 @@
 <div class="box">
   <h2>Send us a Message</h2>
-  <form action="#" method="get" class="contact-form">
+  <form action="{% url 'contact' %}" method="post" class="contact-form">
+    {% csrf_token %}
     <div class="row">
       <div class="field">
-        <input type="text" placeholder="Full Name" required />
+        <input type="text" name="full_name" placeholder="Full Name" required />
       </div>
       <div class="field">
-        <input type="email" placeholder="Email Address" required />
+        <input type="email" name="email" placeholder="Email Address" required />
       </div>
     </div>
 
     <div class="row">
       <div class="field">
-        <input type="tel" placeholder="Phone Number" />
+        <input type="tel" name="phone" placeholder="Phone Number" />
       </div>
       <div class="field">
         <label for="subject" class="label">Subject</label>
-        <select id="subject">
-          <option value="general">General Inquiry</option>
-          <option value="support">Customer Support</option>
-          <option value="provider">Become a Provider</option>
-          <option value="report">Report a Problem</option>
+        <select id="subject" name="subject">
+          <option value="General Inquiry">General Inquiry</option>
+          <option value="Customer Support">Customer Support</option>
+          <option value="Become a Provider">Become a Provider</option>
+          <option value="Report a Problem">Report a Problem</option>
         </select>
       </div>
     </div>
 
     <div class="field">
-      <textarea rows="5" placeholder="Message" required></textarea>
+      <textarea name="message" rows="5" placeholder="Message" required></textarea>
     </div>
 
     <div class="right">

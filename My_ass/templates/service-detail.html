@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Electrical Repair &amp; Troubleshooting | ServiceFinder KH{% endblock %}
+{% block title %}{% if service %}{{ service.title }}{% else %}Service Details{% endif %} | ServiceFinder KH{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/service.css' %}" />
@@ -13,8 +13,12 @@
     <ol>
       <li><a href="{% url 'index' %}">Home</a></li>
       <li><a href="{% url 'categories' %}">Categories</a></li>
-      <li><a href="{% url 'search' %}?service=Electrician">Electrical Services</a></li>
-      <li aria-current="page">Electrical Repair</li>
+      <li>
+        <a href="{% url 'search' %}?service={% if service and service.category %}{{ service.category.name|urlencode }}{% else %}Electrician{% endif %}">
+          {% if service and service.category %}{{ service.category.name }}{% else %}Electrical Services{% endif %}
+        </a>
+      </li>
+      <li aria-current="page">{% if service %}{{ service.title }}{% else %}Electrical Repair{% endif %}</li>
     </ol>
   </nav>
 
@@ -26,10 +30,12 @@
         <section id="overview" class="detail-section">
           <h2>Overview</h2>
           <p>
+            {% if service %}{{ service.description }}{% else %}
             Faulty wiring, frequent breaker tripping, or broken outlets? Our
             certified electrical technicians in Phnom Penh diagnose and fix
             residential and commercial electrical issues safely, cleanly,
             and efficiently.
+            {% endif %}
           </p>
           <h3>What's Included</h3>
           <ul class="included-list">
@@ -80,11 +86,13 @@
   <section id="reviews" class="customer-reviews">
     <div class="reviews-header">
       <h2>Customer Reviews</h2>
-      <span class="reviews-summary">⭐ 4.9 out of 5 (120 reviews)</span>
+      <span class="reviews-summary">⭐ {% if service %}{{ service.rating }}{% else %}4.9{% endif %} out of 5 ({% if service %}{{ service.reviews_count }}{% else %}120{% endif %} reviews)</span>
     </div>
     <div class="reviews-grid">
       {% for review in reviews %}
         {% include 'components/service_detail/review_card.html' with review=review %}
+      {% empty %}
+        <p class="sf-empty-msg">No reviews yet for this service. Be the first to book and review!</p>
       {% endfor %}
     </div>
   </section>

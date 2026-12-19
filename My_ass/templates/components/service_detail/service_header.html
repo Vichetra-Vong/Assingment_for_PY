@@ -1,25 +1,25 @@
 {% load static %}
 <!-- Service Title & Provider Metadata -->
 <section class="service-header">
-  <span class="category-pill">Electrical Services</span>
-  <h1>Professional Electrical Repair &amp; Troubleshooting</h1>
+  <span class="category-pill">{% if service and service.category %}{{ service.category.name }}{% else %}Electrical Services{% endif %}</span>
+  <h1>{% if service %}{{ service.title }}{% else %}Professional Electrical Repair &amp; Troubleshooting{% endif %}</h1>
 
   <div class="provider-meta">
     <a href="{% url 'provider' %}" class="provider-info">
       <img
-        src="{% static 'asset/images/naruto.jpg' %}"
-        alt="Sokha Electric Co."
+        src="{% if service %}{% static service.provider.avatar %}{% else %}{% static 'asset/images/naruto.jpg' %}{% endif %}"
+        alt="{% if service %}{{ service.provider.name }}{% else %}Sokha Electric Co.{% endif %}"
         class="avatar"
       />
       <div>
-        <span class="provider-name">Sokha Electric Co.</span>
+        <span class="provider-name">{% if service %}{{ service.provider.name }}{% else %}Sokha Electric Co.{% endif %}</span>
         <span class="badge-verified">✓ Verified</span>
       </div>
     </a>
 
     <div class="service-stats">
-      <span class="rating">⭐ 4.9 (120 reviews)</span>
-      <span class="location">📍 Phnom Penh</span>
+      <span class="rating">⭐ {% if service %}{{ service.rating }} ({{ service.reviews_count }} reviews){% else %}4.9 (120 reviews){% endif %}</span>
+      <span class="location">📍 {% if service %}{{ service.city }}{% else %}Phnom Penh{% endif %}</span>
       <span class="duration">⏱ 1–2 Hours</span>
     </div>
   </div>
@@ -28,8 +28,8 @@
 <!-- Hero Media Image -->
 <div class="service-media">
   <img
-    src="{% static 'asset/images/categories-image/electrician.jpg' %}"
-    alt="Electrician inspecting circuit breaker panel"
+    src="{% if service %}{% static service.image %}{% else %}{% static 'asset/images/categories-image/electrician.jpg' %}{% endif %}"
+    alt="{% if service %}{{ service.title }}{% else %}Electrician inspecting circuit breaker panel{% endif %}"
   />
 </div>
 

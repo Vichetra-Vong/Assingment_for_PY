@@ -22,10 +22,10 @@
       <div class="sort-box">
         <label for="sort-select">Sort by:</label>
         <select id="sort-select" name="sort">
-          <option value="recommended">Recommended</option>
-          <option value="rating">Highest Rated</option>
-          <option value="price-low">Price: Low to High</option>
-          <option value="price-high">Price: High to Low</option>
+          <option value="recommended"{% if sort_by == 'recommended' %} selected{% endif %}>Recommended</option>
+          <option value="rating"{% if sort_by == 'rating' %} selected{% endif %}>Highest Rated</option>
+          <option value="price-low"{% if sort_by == 'price-low' %} selected{% endif %}>Price: Low to High</option>
+          <option value="price-high"{% if sort_by == 'price-high' %} selected{% endif %}>Price: High to Low</option>
         </select>
       </div>
     </div>
@@ -33,6 +33,8 @@
     <div class="provider-service-grid">
       {% for service in services %}
         {% include 'components/search/service_card.html' with service=service %}
+      {% empty %}
+        <p class="sf-empty-msg">No services available yet.</p>
       {% endfor %}
     </div>
 
