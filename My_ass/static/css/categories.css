@@ -1,0 +1,165 @@
+@import "styles.css";
+
+/* Hero Section Styles */
+.Hero-section {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  color: var(--text-white);
+  text-align: center;
+  padding: 4rem 1.5rem;
+}
+
+.Hero-section h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.Hero-section p {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2rem;
+}
+
+.Hero-section .input-group {
+  display: flex;
+  align-items: center;
+  background-color: var(--surface);
+  width: 100%;
+  max-width: 680px;
+  padding: 0.35rem 0.45rem 0.35rem 1.1rem;
+  border-radius: 50px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-md);
+}
+
+.Hero-section .input-icon {
+  font-size: 1.1rem;
+  margin-right: 0.5rem;
+}
+
+.Hero-section .input-group input {
+  flex: 1;
+  padding: 0.65rem 0.5rem;
+  border: none;
+  outline: none;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+  background: transparent;
+  font-family: inherit;
+}
+
+.Hero-section .input-group button {
+  background-color: var(--primary);
+  color: var(--text-white);
+  border: none;
+  padding: 0.7rem 1.6rem;
+  border-radius: 40px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-family: inherit;
+}
+
+.Hero-section .input-group button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Categories Grid Section */
+.categories-part {
+  padding: 4rem 4rem 5rem;
+  text-align: center;
+}
+
+.service-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.75rem;
+}
+
+.service-card {
+  background-color: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.service-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.4rem 1.25rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-body h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.provider-count {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.explore-link {
+  margin-top: auto;
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.explore-link:hover {
+  color: var(--primary-hover);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .categories-part {
+    padding: 3.5rem 2rem;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .Hero-section h2 {
+    font-size: 2rem;
+  }
+
+  .categories-part {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+}

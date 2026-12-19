@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ServiceFinder KH - Create Your Account</title>
+  <link rel="icon" href="{% static 'asset/images/logo.jpg' %}" />
+  <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+
+
+<body>
+  <div class="page">
+    <div class="register-card">
+      <div class="form-area">
+        <a href="{% url 'index' %}" class="logo">
+          <img src="{% static 'asset/images/logo.jpg' %}" alt="ServiceFinder" class="logo-img" />
+          <span class="logo-text">ServiceFinder <span class="logo-kh">KH</span></span>
+        </a>
+
+        <h1 class="page-title">Create Your Account</h1>
+        <p class="page-description">Get connected with trusted local services in Cambodia.</p>
+
+        <!-- Role Switcher-->
+        <div class="account-type">
+          <button type="button" class="account-type-button active" onclick="selectRole(this)">Customer</button>
+          <button type="button" class="account-type-button" onclick="selectRole(this)">Service Provider</button>
+        </div>
+
+        <form action="{% url 'login' %}" method="get">
+          <!-- Full Name -->
+          <div class="field">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" placeholder="Dara Labey" required>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <div class="phone-field">
+              <div class="phone-code">
+                <img src="https://flagcdn.com/w20/kh.png" alt="Cambodia Flag">
+                <span>+855</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <input type="tel" id="phone" placeholder="15 344 983" required>
+            </div>
+          </div>
+
+          <!-- Email Address -->
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="yourname@example.com" required>
+          </div>
+
+          <!-- Password -->
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input type="password" id="password" placeholder="••••••••" required>
+              <i class="fa-regular fa-eye-slash show-password" onclick="togglePassword('password', this)"></i>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="field">
+            <label for="confirm-password">Confirm Password</label>
+            <div class="password-field">
+              <input type="password" id="confirm-password" placeholder="••••••••" required>
+              <i class="fa-regular fa-eye-slash show-password" onclick="togglePassword('confirm-password', this)"></i>
+            </div>
+          </div>
+
+          <!-- Terms & Conditions -->
+          <div class="terms">
+            <input type="checkbox" id="terms" required>
+            <label for="terms">I agree to the <a href="#">Terms and Conditions</a></label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="create-button">Create Account</button>
+        </form>
+
+        <p class="login-message">
+          Already have an account? <a href="{% url 'login' %}">Login</a>
+        </p>
+      </div>
+
+      <!-- picture anf information -->
+      <div class="banner">
+        <div class="banner-card">
+          <h2>Your trusted platform for everyday services</h2>
+          <ul class="benefit-list">
+            <li><i class="fa-solid fa-check"></i> Easy Online Booking</li>
+            <li><i class="fa-solid fa-check"></i> Trusted Local Professionals</li>
+            <li><i class="fa-solid fa-check"></i> Simple Service Management</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{% static 'js/main.js' %}"></script>
+  <script src="{% static 'js/auth.js' %}"></script>
+</body>
+</html>

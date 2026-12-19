@@ -1,0 +1,401 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electrical Repair &amp; Troubleshooting | ServiceFinder KH</title>
+    <link rel="icon" href="{% static 'asset/images/logo.jpg' %}" />
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/service.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}" />
+  </head>
+  <body>
+    <!-- Shared Top Navbar -->
+    <nav class="navbar">
+      <a href="{% url 'index' %}" class="nav-logo">
+        <img src="{% static 'asset/images/logo.jpg' %}" alt="ServiceFinder" />
+        <h1>ServiceFinder <span>KH</span></h1>
+        <p>Find Trusted Local Service Easily</p>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="{% url 'index' %}">Home</a></li>
+        <li><a href="{% url 'search' %}" class="active">Find Service</a></li>
+        <li><a href="{% url 'categories' %}">Categories</a></li>
+        <li><a href="{% url 'provider' %}">Become a Provider</a></li>
+        <li><a href="{% url 'about' %}">About Us</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang">
+          <a href="#">KH / EN</a>
+        </div>
+
+        <div class="nav-auth">
+          <a href="{% url 'login' %}" class="btn btn-login">Login</a>
+          <a href="{% url 'register' %}" class="btn btn-signup">Sign Up</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Page Content -->
+    <main class="service-detail-page">
+      <!-- Breadcrumb Navigation -->
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="{% url 'index' %}">Home</a></li>
+          <li><a href="{% url 'categories' %}">Categories</a></li>
+          <li>
+            <a href="{% url 'search' %}?service=Electrician">Electrical Services</a>
+          </li>
+          <li aria-current="page">Electrical Repair</li>
+        </ol>
+      </nav>
+
+      <!-- Main Layout Grid (Left Content + Right Booking Sidebar) -->
+      <div class="content-layout">
+        <!-- Left / Center Main Column -->
+        <div class="service-main-column">
+          <!-- Service Title & Provider Metadata -->
+          <section class="service-header">
+            <span class="category-pill">Electrical Services</span>
+            <h1>Professional Electrical Repair &amp; Troubleshooting</h1>
+
+            <div class="provider-meta">
+              <a href="{% url 'provider' %}" class="provider-info">
+                <img
+                  src="{% static 'asset/images/naruto.jpg' %}"
+                  alt="Sokha Electric Co."
+                  class="avatar"
+                />
+                <div>
+                  <span class="provider-name">Sokha Electric Co.</span>
+                  <span class="badge-verified">✓ Verified</span>
+                </div>
+              </a>
+
+              <div class="service-stats">
+                <span class="rating">⭐ 4.9 (120 reviews)</span>
+                <span class="location">📍 Phnom Penh</span>
+                <span class="duration">⏱ 1–2 Hours</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Hero Media Image -->
+          <div class="service-media">
+            <img
+              src="{% static 'asset/images/categories-image/electrician.jpg' %}"
+              alt="Electrician inspecting circuit breaker panel"
+            />
+          </div>
+
+          <!-- Section Tabs -->
+          <nav class="detail-tabs" aria-label="Service Sections">
+            <ul>
+              <li><a href="#overview" class="active">Overview</a></li>
+              <li><a href="#process">Process &amp; Benefits</a></li>
+              <li><a href="#pricing">Pricing Packages</a></li>
+              <li><a href="#faqs">FAQs</a></li>
+              <li><a href="#reviews">Reviews</a></li>
+            </ul>
+          </nav>
+
+          <!-- Details Content -->
+          <div class="service-details">
+            <!-- Overview Section -->
+            <section id="overview" class="detail-section">
+              <h2>Overview</h2>
+              <p>
+                Faulty wiring, frequent breaker tripping, or broken outlets? Our
+                certified electrical technicians in Phnom Penh diagnose and fix
+                residential and commercial electrical issues safely, cleanly,
+                and efficiently.
+              </p>
+
+              <h3>What's Included</h3>
+              <ul class="included-list">
+                <li>Detailed electrical safety inspection</li>
+                <li>Wiring, switch, and socket repairs</li>
+                <li>Circuit breaker &amp; fault diagnosis</li>
+                <li>Post-repair load &amp; safety testing</li>
+              </ul>
+            </section>
+
+            <!-- Service Process Timeline -->
+            <section id="process" class="detail-section">
+              <h2>Service Process Timeline</h2>
+              <ol class="process-steps">
+                <li class="step active">
+                  <span class="step-number">1</span>
+                  <div class="step-body">
+                    <span class="step-title">Book &amp; Schedule</span>
+                    <p>Pick a convenient date and time slot online.</p>
+                  </div>
+                </li>
+                <li class="step">
+                  <span class="step-number">2</span>
+                  <div class="step-body">
+                    <span class="step-title">Expert Inspection</span>
+                    <p>Technician diagnoses the issue and confirms pricing.</p>
+                  </div>
+                </li>
+                <li class="step">
+                  <span class="step-number">3</span>
+                  <div class="step-body">
+                    <span class="step-title">Repair &amp; Testing</span>
+                    <p>Safe repair completed with full post-service testing.</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <!-- Pricing Tiers -->
+            <section id="pricing" class="detail-section">
+              <h2>Pricing Packages</h2>
+              <div class="pricing-cards">
+                <article class="pricing-card">
+                  <h3>Basic Inspection</h3>
+                  <p class="price">$15.00</p>
+                  <p class="description">
+                    Includes on-site safety diagnosis and fault identification.
+                  </p>
+                </article>
+
+                <article class="pricing-card popular">
+                  <span class="badge-popular">Most Popular</span>
+                  <h3>Standard Repair</h3>
+                  <p class="price">$35.00</p>
+                  <p class="description">
+                    Covers socket/switch replacements and fixing minor wiring
+                    issues.
+                  </p>
+                </article>
+
+                <article class="pricing-card">
+                  <h3>Advanced Overhaul</h3>
+                  <p class="price">$70.00</p>
+                  <p class="description">
+                    Complex circuit repairs, breaker panel upgrades, and full
+                    rewiring troubleshooting.
+                  </p>
+                </article>
+              </div>
+            </section>
+
+            <!-- FAQs Section -->
+            <section id="faqs" class="detail-section">
+              <h2>Frequently Asked Questions</h2>
+              <div class="faq-list">
+                <details class="faq-item" open>
+                  <summary>Are replacement parts included in the price?</summary>
+                  <p>
+                    Labor and inspection are included in each package. Any
+                    replacement breakers, outlets, or cables are quoted
+                    transparently before work begins.
+                  </p>
+                </details>
+                <details class="faq-item">
+                  <summary>Do you offer emergency same-day service?</summary>
+                  <p>
+                    Yes! Same-day appointments are available across Phnom Penh
+                    and nearby districts depending on technician availability.
+                  </p>
+                </details>
+                <details class="faq-item">
+                  <summary>Is there a warranty on electrical repairs?</summary>
+                  <p>
+                    All completed repairs include a 30-day workmanship guarantee
+                    for your peace of mind.
+                  </p>
+                </details>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Right Sticky Booking Widget -->
+        <aside class="booking-sidebar">
+          <div class="booking-card">
+            <div class="starting-price">
+              <span>Starting from</span>
+              <strong>$15.00</strong>
+            </div>
+
+            <form action="{% url 'booking' %}" method="get" class="booking-form">
+              <div class="form-group">
+                <label for="package-select">Select Package</label>
+                <select id="package-select" name="package">
+                  <option value="basic">Basic Inspection — $15.00</option>
+                  <option value="standard" selected>
+                    Standard Repair — $35.00
+                  </option>
+                  <option value="advanced">Advanced Overhaul — $70.00</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-date">Select Date</label>
+                <input type="date" id="booking-date" name="date" required />
+              </div>
+
+              <div class="form-group">
+                <label>Select Time</label>
+                <div class="time-slots">
+                  <button type="button" class="time-slot active">
+                    09:00 AM
+                  </button>
+                  <button type="button" class="time-slot">11:00 AM</button>
+                  <button type="button" class="time-slot">02:00 PM</button>
+                  <button type="button" class="time-slot">04:00 PM</button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-book-now">Book Now</button>
+              <a href="{% url 'contact' %}" class="btn-contact-provider">
+                Contact Provider
+              </a>
+            </form>
+
+            <p class="booking-guarantee">
+              🔒 Secure Booking &bull; Free Cancellation
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Customer Reviews Section -->
+      <section id="reviews" class="customer-reviews">
+        <div class="reviews-header">
+          <h2>Customer Reviews</h2>
+          <span class="reviews-summary">⭐ 4.9 out of 5 (120 reviews)</span>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-item">
+            <img
+              src="{% static 'asset/images/kakashi.jpg' %}"
+              alt="Sophy T."
+              class="reviewer-avatar"
+            />
+            <div class="review-content">
+              <div class="review-top">
+                <strong>Sophy T.</strong>
+                <span class="review-stars">5.0 ⭐</span>
+              </div>
+              <p>
+                Arrived right on time, found the short circuit in 15 minutes,
+                and fixed our kitchen outlets cleanly!
+              </p>
+            </div>
+          </article>
+
+          <article class="review-item">
+            <img
+              src="{% static 'asset/images/sasuke.jpg' %}"
+              alt="Dara R."
+              class="reviewer-avatar"
+            />
+            <div class="review-content">
+              <div class="review-top">
+                <strong>Dara R.</strong>
+                <span class="review-stars">5.0 ⭐</span>
+              </div>
+              <p>
+                Very professional technician and clear upfront pricing with no
+                surprise charges.
+              </p>
+            </div>
+          </article>
+
+          <article class="review-item">
+            <img
+              src="{% static 'asset/images/naruto.jpg' %}"
+              alt="Bopha D."
+              class="reviewer-avatar"
+            />
+            <div class="review-content">
+              <div class="review-top">
+                <strong>Bopha D.</strong>
+                <span class="review-stars">4.9 ⭐</span>
+              </div>
+              <p>
+                Replaced our faulty circuit breaker safely and tested every room
+                before leaving. Highly recommended!
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <h2>ServiceFinder <span>KH</span></h2>
+          <p>
+            Connecting homeowners and businesses in Cambodia with verified,
+            skilled local service professionals.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="{% url 'index' %}">Home Page</a>
+          <a href="{% url 'search' %}">Find Service</a>
+          <a href="{% url 'provider' %}">Become a Provider</a>
+          <a href="{% url 'categories' %}">Categories</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <a href="{% url 'search' %}?service=Electrician">Electrician</a>
+          <a href="{% url 'search' %}?service=Plumber">Plumber</a>
+          <a href="{% url 'search' %}?service=Cleaning">Home Cleaning</a>
+          <a href="{% url 'search' %}?service=Air Conditioner">Air Conditioner</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="{% url 'about' %}">About Us</a>
+          <a href="{% url 'contact' %}">Contact</a>
+          <a href="{% url 'login' %}">Login</a>
+          <a href="{% url 'register' %}">Register</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <p class="footer-contact-item">📞 +855 97 673 629</p>
+          <p class="footer-contact-item">📍 Battambang / Phnom Penh</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">
+              <img src="{% static 'asset/icons/facebook.png' %}" alt="Facebook" />
+            </a>
+            <a href="#" aria-label="Telegram">
+              <img src="{% static 'asset/icons/telegram.png' %}" alt="Telegram" />
+            </a>
+            <a href="#" aria-label="TikTok">
+              <img src="{% static 'asset/icons/tiktok.png' %}" alt="TikTok" />
+            </a>
+            <a href="#" aria-label="X">
+              <img src="{% static 'asset/icons/x.png' %}" alt="X" />
+            </a>
+            <a href="mailto:info@servicefinderkh.com" aria-label="Email">
+              <img src="{% static 'asset/icons/gmail.png' %}" alt="Gmail" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 ServiceFinder KH. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/service-detail.js' %}"></script>
+  </body>
+</html>
