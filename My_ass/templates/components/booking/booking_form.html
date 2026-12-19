@@ -1,0 +1,169 @@
+{% load static %}
+<form id="booking-checkout-form" class="checkout-form">
+  <!-- Card 1: Service & Date/Time -->
+  <section class="form-card">
+    <div class="card-title-row">
+      <span class="step-tag">1</span>
+      <h2>Service &amp; Appointment Time</h2>
+    </div>
+
+    <div class="field-group">
+      <label for="package-select">Service Package *</label>
+      <select id="package-select" name="package" required>
+        <option value="basic" data-price="15" data-label="Basic Inspection">
+          Electrical — Basic Inspection ($15.00)
+        </option>
+        <option value="standard" data-price="35" data-label="Standard Repair" selected>
+          Electrical — Standard Repair ($35.00)
+        </option>
+        <option value="advanced" data-price="70" data-label="Advanced Overhaul">
+          Electrical — Advanced Overhaul ($70.00)
+        </option>
+        <option value="plumbing" data-price="12" data-label="Plumbing Repair">
+          Plumbing — Pipe Leak &amp; Bathroom Fix ($12.00)
+        </option>
+        <option value="cleaning" data-price="20" data-label="Deep Home Cleaning">
+          Cleaning — Deep Home &amp; Office Cleaning ($20.00)
+        </option>
+      </select>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="field-group">
+        <label for="date-input">Preferred Date *</label>
+        <input type="date" id="date-input" name="date" required />
+      </div>
+
+      <div class="field-group">
+        <label for="time-input">Preferred Time Slot *</label>
+        <select id="time-input" name="time" required>
+          <option value="09:00 AM">09:00 AM – 11:00 AM</option>
+          <option value="11:00 AM">11:00 AM – 01:00 PM</option>
+          <option value="02:00 PM">02:00 PM – 04:00 PM</option>
+          <option value="04:00 PM">04:00 PM – 06:00 PM</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Card 2: Contact & Location -->
+  <section class="form-card">
+    <div class="card-title-row">
+      <span class="step-tag">2</span>
+      <h2>Contact &amp; Service Address</h2>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="field-group">
+        <label for="customer-name">Full Name *</label>
+        <input
+          type="text"
+          id="customer-name"
+          name="customer_name"
+          placeholder="Enter your full name"
+          required
+        />
+      </div>
+
+      <div class="field-group">
+        <label for="customer-phone">Phone Number *</label>
+        <input
+          type="tel"
+          id="customer-phone"
+          name="customer_phone"
+          placeholder="+855 12 345 678"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="field-group">
+        <label for="city-select">City / Province *</label>
+        <select id="city-select" name="city" required>
+          <option value="Phnom Penh">Phnom Penh</option>
+          <option value="Battambang">Battambang</option>
+          <option value="Siem Reap">Siem Reap</option>
+          <option value="Preah Sihanouk">Preah Sihanouk</option>
+          <option value="Kampong Cham">Kampong Cham</option>
+          <option value="Kampot">Kampot</option>
+          <option value="Banteay Meanchey">Banteay Meanchey</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="district-input">Khan / District / Sangkat *</label>
+        <input
+          type="text"
+          id="district-input"
+          name="district"
+          placeholder="e.g., Chamkarmon / Svay Por"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="street-address">Detailed Street / House Address *</label>
+      <input
+        type="text"
+        id="street-address"
+        name="address"
+        placeholder="House #, Street #, Landmark near your home"
+        required
+      />
+    </div>
+
+    <div class="field-group">
+      <label for="issue-notes">Describe the Issue (Optional)</label>
+      <textarea
+        id="issue-notes"
+        name="notes"
+        rows="3"
+        placeholder="Share any helpful details for the technician (e.g., kitchen outlet sparking, 2nd floor)..."
+      ></textarea>
+    </div>
+  </section>
+
+  <!-- Card 3: Payment Method -->
+  <section class="form-card">
+    <div class="card-title-row">
+      <span class="step-tag">3</span>
+      <h2>Payment Method</h2>
+    </div>
+
+    <div class="payment-options">
+      <label class="payment-card">
+        <input type="radio" name="payment_method" value="Cash After Service" checked />
+        <div class="payment-body">
+          <strong>💵 Cash After Service</strong>
+          <span>Pay the technician directly once the job is done</span>
+        </div>
+      </label>
+
+      <label class="payment-card">
+        <input type="radio" name="payment_method" value="ABA KHQR" />
+        <div class="payment-body">
+          <strong>
+            <img src="{% static 'asset/icons/aba.png' %}" alt="ABA Bank" class="payment-icon" />
+            ABA KHQR / Bakong
+          </strong>
+          <span>Scan KHQR with ABA Mobile or any Bakong bank app</span>
+        </div>
+      </label>
+
+      <label class="payment-card">
+        <input type="radio" name="payment_method" value="ACLEDA / Wing" />
+        <div class="payment-body">
+          <strong>
+            <img src="{% static 'asset/icons/acleda.png' %}" alt="ACLEDA Bank" class="payment-icon" />
+            ACLEDA / Wing Wallet
+          </strong>
+          <span>Fast local mobile transfer upon confirmation</span>
+        </div>
+      </label>
+    </div>
+
+    <button type="submit" class="btn-confirm-booking">Confirm Booking</button>
+  </section>
+</form>

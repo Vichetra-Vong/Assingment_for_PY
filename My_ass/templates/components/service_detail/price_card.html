@@ -1,0 +1,8 @@
+<article class="pricing-card{% if plan.popular %} popular{% endif %}">
+  {% if plan.popular %}
+  <span class="badge-popular">Most Popular</span>
+  {% endif %}
+  <h3>{{ plan.name }}</h3>
+  <p class="price">{{ plan.price }}</p>
+  <p class="description">{{ plan.description }}</p>
+</article>

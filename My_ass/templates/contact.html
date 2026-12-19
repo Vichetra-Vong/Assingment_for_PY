@@ -1,230 +1,37 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us</title>
-    <link rel="stylesheet" href="{% static 'css/navbar.css' %}" >
-    <link rel="stylesheet" href="{% static 'css/header.css' %}" >
-    <link rel="stylesheet" href="{% static 'css/contact.css' %}" >
-</head>
-<body>
-    <!-- navbar -->
-    <nav class="navbar">
-      <a href="{% url 'index' %}" class="nav-logo">
-        <img src="{% static 'asset/images/logo.jpg' %}" alt="ServiceFinder" />
-        <h1>ServiceFinder <span>KH</span></h1>
-        <p>Find Trusted Local Service Easily</p>
-      </a>
 
-      <ul class="nav-menu">
-        <li><a href="{% url 'index' %}">Home</a></li>
-        <li><a href="{% url 'search' %}">Find Service</a></li>
-        <li><a href="{% url 'categories' %}">Categories</a></li>
-        <li><a href="{% url 'provider' %}">Become a Provider</a></li>
-        <li><a href="{% url 'about' %}">About Us</a></li>
-        <li><a href="{% url 'contact' %}" class="active">Contact</a></li>
-      </ul>
+{% block title %}Contact Us | ServiceFinder KH{% endblock %}
 
-      <div class="nav-actions">
-        <div class="lang">
-          <a href="#">KH / EN</a>
-        </div>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}" />
+{% endblock %}
 
-        <div class="nav-auth">
-          <a href="{% url 'login' %}" class="btn btn-login">Login</a>
-          <a href="{% url 'register' %}" class="btn btn-signup">Sign Up</a>
-        </div>
-      </div>
-    </nav>
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <h1>Get in Touch</h1>
+    <p>We're here to help you.</p>
+  </div>
+</section>
 
-       
-    <!-- Hero -->
-    <section class="hero">
-        <div class="wrap">
-        <h1>Get in Touch</h1>
-        <p>We're here to help you.</p>
-        </div>
-    </section>
+<main class="wrap main">
+  <section class="grid">
+    {% include 'components/contact/contact_form.html' %}
+    {% include 'components/contact/contact_info.html' %}
+  </section>
 
-    <!-- Main -->
-    <main class="wrap main">
-        <section class="grid"> 
-        <!-- Form Box -->
-        <div class="box">
-            <h2>Send us a Message</h2>
-            <form action="#" method="get" class="contact-form">
-            <div class="row">
-                <div class="field">
-                <input type="text" placeholder="Full Name" required />
-                </div>
-                <div class="field">
-                <input type="email" placeholder="Email Address" required />
-                </div>
-            </div>
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      {% for faq in faqs %}
+        {% include 'components/faq_item.html' with faq=faq item_class='item' show_icon=True %}
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}
 
-            <div class="row">
-                <div class="field">
-                <input type="tel" placeholder="Phone Number" />
-                </div>
-                <div class="field">
-                <label for="subject" class="label">Subject</label>
-                <select id="subject">
-                    <option value="general">General Inquiry</option>
-                    <option value="support">Customer Support</option>
-                    <option value="provider">Become a Provider</option>
-                    <option value="report">Report a Problem</option>
-                </select>
-                </div>
-            </div>
-
-            <div class="field">
-                <textarea rows="5" placeholder="Message" required></textarea>
-            </div>
-
-            <div class="right">
-                <button type="submit" class="btn">Send Message</button>
-            </div>
-            </form>
-        </div>
-
-        <!-- Info Box -->
-        <div class="box">
-            <h3>Contact Information</h3>
-            
-            <ul class="info">
-            <li>
-                <i class="fa-solid fa-envelope"></i>
-                <div>
-                <strong>Email</strong>
-                <span>support@servicefinder.kh</span>
-                </div>
-            </li>
-            <li>
-                <i class="fa-solid fa-phone"></i>
-                <div>
-                <strong>Phone</strong>
-                <span>+855 23 999 888</span>
-                </div>
-            </li>
-            <li>
-                <i class="fa-solid fa-location-dot"></i>
-                <div>
-                <strong>Address</strong>
-                <span>Monivong Blvd, Sangkat Boeung Keng Kang 1, Khan Chamkarmon, Phnom Penh, Cambodia</span>
-                </div>
-            </li>
-            <li>
-                <i class="fa-solid fa-clock"></i>
-                <div>
-                <strong>Hours</strong>
-                <span>Mon-Fri 8-6, Sat 8-12</span>
-                </div>
-            </li>
-            </ul>
-
-            <!-- Socials -->
-            <div class="socials">
-            <a href="#"><i class="fa-brands fa-facebook"></i></a>
-            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="#"><i class="fa-brands fa-youtube"></i></a>
-            </div>
-
-            <!-- Map -->
-            <div class="map">
-            <span class="tag">Embedded Map</span>
-            <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15635.724966826108!2d104.9142758!3d11.5567916!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109513dc76a6be3%3A0x9c010ee85ab525bb!2sBKK%201%2C%20Phnom%20Penh!5e0!3m2!1sen!2skh!4v1700000000000!5m2!1sen!2skh" 
-                width="100%" 
-                height="135" 
-                style="border:0;" 
-                allowfullscreen="" 
-                loading="lazy">
-            </iframe>
-            </div>
-        </div>
-
-        </section>
-
-        <!-- FAQ -->
-        <section class="faq">
-        <h2>Frequently Asked Questions</h2>
-        <div class="faq-list">
-            <details class="item">
-            <summary>How can I book a service? <i class="fa-solid fa-chevron-down"></i></summary>
-            <p>Browse our service categories, select your preferred provider, choose an available date and time, and confirm your booking online.</p>
-            </details>
-
-            <details class="item">
-            <summary>How do I report a problem? <i class="fa-solid fa-chevron-down"></i></summary>
-            <p>You can report an issue directly from your booking dashboard or send us a message using the contact form above.</p>
-            </details>
-
-            <details class="item">
-            <summary>How can I become a provider? <i class="fa-solid fa-chevron-down"></i></summary>
-            <p>Click "Sign Up" at the top right, choose the Service Provider option, and complete our quick verification process.</p>
-            </details>
-
-            <details class="item">
-            <summary>How can I contact customer support? <i class="fa-solid fa-chevron-down"></i></summary>
-            <p>Reach us via email at support@servicefinder.kh, call +855 23 999 888 during business hours, or fill out the form above.</p>
-            </details>
-        </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="wrap foot-grid">
-        <div class="col">
-            <a href="#" class="foot-logo">
-            <i class="fa-solid fa-location-dot"></i> ServiceFinder KH
-            </a>
-            <ul>
-            <li><a href="#">Branding</a></li>
-            <li><a href="#">Privacy</a></li>
-            <li><a href="#">Contact Us</a></li>
-            </ul>
-        </div>
-
-        <div class="col">
-            <h4>Platform</h4>
-            <ul>
-            <li><a href="#">Platform</a></li>
-            <li><a href="#">How It Works</a></li>
-            <li><a href="#">Terms of Police</a></li>
-            </ul>
-        </div>
-
-        <div class="col">
-            <h4>Resources</h4>
-            <ul>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Company Notice</a></li>
-            <li><a href="#">Contact</a></li>
-            </ul>
-        </div>
-
-        <div class="col">
-            <h4>Company</h4>
-            <div class="apps">
-            <a href="#" class="app-btn"><i class="fa-brands fa-apple"></i> App Store</a>
-            <a href="#" class="app-btn"><i class="fa-brands fa-google-play"></i> Google Play</a>
-            </div>
-        </div>
-
-        <div class="col foot-end">
-            <p class="made">Made with <i class="fa-solid fa-heart"></i><br>❤️ in Cambodia</p>
-            <p class="copy">© 2026 Copyright ServiceFinder KH</p>
-        </div>
-        </div>
-    </footer>
-
-    <script src="{% static 'js/main.js' %}"></script>
-    <script src="{% static 'js/forms.js' %}"></script>
-</body>
-</html>
-
+{% block extra_js %}
+<script src="{% static 'js/forms.js' %}"></script>
+{% endblock %}

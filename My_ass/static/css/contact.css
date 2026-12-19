@@ -1,23 +1,5 @@
 @import "styles.css";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
-  background-color: var(--background);
-  color: var(--text-primary);
-  line-height: 1.6;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
 /* Container */
 .wrap {
   max-width: 1120px;
@@ -25,8 +7,9 @@ a {
   padding: 0 24px;
 }
 
-/* Button */
-.btn {
+/* Contact Submit Button */
+.contact-form .btn,
+.btn-contact-submit {
   display: inline-block;
   padding: 10px 20px;
   border-radius: 6px;
@@ -39,74 +22,9 @@ a {
   transition: background-color 0.2s ease;
 }
 
-.btn:hover {
+.contact-form .btn:hover,
+.btn-contact-submit:hover {
   background-color: var(--primary-hover);
-}
-
-/* Header & Nav */
-.header {
-  background-color: var(--surface);
-  border-bottom: 1px solid var(--border);
-  height: 70px;
-  display: flex;
-  align-items: center;
-}
-
-.nav {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.logo i {
-  color: var(--primary);
-  font-size: 22px;
-}
-
-.menu {
-  display: flex;
-  gap: 28px;
-}
-
-.menu a {
-  font-size: 15px;
-  transition: color 0.2s;
-}
-
-.menu a:hover,
-.menu a.active {
-  color: var(--primary);
-}
-
-.auth {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.login {
-  font-size: 15px;
-}
-
-.login:hover {
-  color: var(--primary);
-}
-
-.flag {
-  width: 28px;
-  height: 19px;
-  border-radius: 3px;
-  object-fit: cover;
-  border: 1px solid var(--border);
 }
 
 /* Hero */
@@ -178,9 +96,9 @@ a {
   color: var(--text-secondary);
 }
 
-input,
-select,
-textarea {
+.main input,
+.main select,
+.main textarea {
   width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--border);
@@ -193,18 +111,18 @@ textarea {
   transition: border-color 0.2s;
 }
 
-input::placeholder,
-textarea::placeholder {
+.main input::placeholder,
+.main textarea::placeholder {
   color: var(--text-muted);
 }
 
-input:focus,
-select:focus,
-textarea:focus {
+.main input:focus,
+.main select:focus,
+.main textarea:focus {
   border-color: var(--border-focus);
 }
 
-textarea {
+.main textarea {
   resize: vertical;
   margin-bottom: 22px;
 }
@@ -257,6 +175,7 @@ textarea {
 .socials a {
   color: var(--text-secondary);
   font-size: 18px;
+  text-decoration: none;
   transition: color 0.2s;
 }
 
@@ -341,91 +260,14 @@ textarea {
   padding-top: 10px;
 }
 
-/* Footer */
-.footer {
-  background-color: var(--secondary);
-  color: var(--text-white);
-  padding: 48px 0 36px;
-}
-
-.foot-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1.2fr 1.3fr;
-  gap: 24px;
-}
-
-.foot-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 16px;
-  font-weight: bold;
-  margin-bottom: 14px;
-}
-
-.foot-logo i {
+.item p a {
   color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.col h4 {
-  font-size: 15px;
-  margin-bottom: 14px;
-}
-
-.col ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.col ul a {
-  font-size: 13.5px;
-  color: var(--text-muted);
-  transition: color 0.2s;
-}
-
-.col ul a:hover {
-  color: var(--text-white);
-}
-
-.apps {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.app-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: #000000;
-  border: 1px solid var(--secondary-light);
-  padding: 6px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-}
-
-.foot-end {
-  text-align: right;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.made {
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-.made i {
-  color: var(--danger);
-}
-
-.copy {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 24px;
+.item p a:hover {
+  text-decoration: underline;
 }
 
 /* Responsive */
@@ -433,27 +275,11 @@ textarea {
   .grid {
     grid-template-columns: 1fr;
   }
-
-  .foot-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .foot-end {
-    text-align: left;
-  }
 }
 
 @media (max-width: 640px) {
-  .menu {
-    display: none;
-  }
-
   .row,
-  .faq-list,
-  .foot-grid {
+  .faq-list {
     grid-template-columns: 1fr;
   }
 }
-
-
-

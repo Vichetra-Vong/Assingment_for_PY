@@ -1,0 +1,10 @@
+{% load static %}
+<div class="provider-card">
+  <span class="provider-rating">{{ provider.rating }} ⭐</span>
+  <img src="{% static provider.avatar %}" alt="{{ provider.name }}" class="provider-avatar" />
+  <h3 class="provider-name">{{ provider.name }}</h3>
+  <p class="provider-category">{{ provider.category }}</p>
+  <p class="provider-location">📍 {{ provider.city }}</p>
+  <p class="provider-location">{{ provider.badge }}</p>
+  <a href="{% url 'service_detail' %}" class="btn-profile">View Profile</a>
+</div>

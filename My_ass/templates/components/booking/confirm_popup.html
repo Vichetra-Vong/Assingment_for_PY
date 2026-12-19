@@ -1,0 +1,33 @@
+<div id="confirm-modal" class="modal-backdrop" hidden>
+  <div class="modal-box">
+    <div class="modal-check">✓</div>
+    <h2>Booking Confirmed!</h2>
+    <p>
+      Thank you, <strong id="modal-customer">Customer</strong>! Your booking
+      request <strong id="modal-ref">#SF-2026</strong> has been sent to the
+      provider.
+    </p>
+
+    <div class="modal-details">
+      <div>
+        <span>Package:</span>
+        <strong id="modal-pkg">Standard Repair</strong>
+      </div>
+      <div>
+        <span>Appointment:</span>
+        <strong id="modal-when">Tomorrow at 09:00 AM</strong>
+      </div>
+      <div>
+        <span>Estimated Total:</span>
+        <strong id="modal-price">$35.00</strong>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <a href="{% url 'index' %}" class="btn-modal-primary">Back to Home</a>
+      <a href="{% url 'search' %}" class="btn-modal-secondary">
+        Browse More Services
+      </a>
+    </div>
+  </div>
+</div>

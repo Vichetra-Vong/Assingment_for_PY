@@ -1,0 +1,54 @@
+{% load static %}
+<section class="left">
+  <header class="brand-header">
+    <a href="{% url 'index' %}" class="brand-link">
+      <div class="brand-title">
+        <img
+          class="logo-login"
+          src="{% static 'asset/images/logo.jpg' %}"
+          alt="ServiceFinder KH"
+        />
+        <h2 class="brand-name">ServiceFinder <span>KH</span></h2>
+        <h3 class="brand-sub">Your Trusted Service Provider...</h3>
+      </div>
+    </a>
+  </header>
+
+  <div class="welcome">
+    <h2>Welcome Back!</h2>
+    <p>Login to your account</p>
+  </div>
+
+  <form action="{% url 'index' %}" class="login-form">
+    <div class="input-group">
+      <label for="username">Username</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        placeholder="Enter your username"
+        autocomplete="username"
+        required
+      />
+    </div>
+    <div class="input-group">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        required
+      />
+    </div>
+    <button type="submit" class="button-login">Login</button>
+    <p class="form-footer">
+      Don't have an account? <a href="{% url 'register' %}">Sign up</a>
+    </p>
+  </form>
+
+  <div class="back-home">
+    <a class="Back-home" href="{% url 'index' %}">&larr; Back to Home</a>
+  </div>
+</section>

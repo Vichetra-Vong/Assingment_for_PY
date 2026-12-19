@@ -1,0 +1,61 @@
+{% load static %}
+{% with current_url=request.resolver_match.url_name %}
+<!-- Shared Navbar Component -->
+<nav class="navbar">
+  <a href="{% url 'index' %}" class="nav-logo">
+    <img src="{% static 'asset/images/logo.jpg' %}" alt="ServiceFinder" />
+    <h1>ServiceFinder <span>KH</span></h1>
+    <p>Find Trusted Local Service Easily</p>
+  </a>
+
+  <ul class="nav-menu">
+    <li>
+      <a
+        href="{% url 'index' %}"
+        {% if current_url == 'index' %}class="active"{% endif %}
+      >Home</a>
+    </li>
+    <li>
+      <a
+        href="{% url 'search' %}"
+        {% if current_url == 'search' or current_url == 'services' or current_url == 'service_detail' or current_url == 'service_detail_slug' or current_url == 'booking' %}class="active"{% endif %}
+      >Find Service</a>
+    </li>
+    <li>
+      <a
+        href="{% url 'categories' %}"
+        {% if current_url == 'categories' %}class="active"{% endif %}
+      >Categories</a>
+    </li>
+    <li>
+      <a
+        href="{% url 'provider' %}"
+        {% if current_url == 'provider' %}class="active"{% endif %}
+      >Become a Provider</a>
+    </li>
+    <li>
+      <a
+        href="{% url 'about' %}"
+        {% if current_url == 'about' %}class="active"{% endif %}
+      >About Us</a>
+    </li>
+    <li>
+      <a
+        href="{% url 'contact' %}"
+        {% if current_url == 'contact' %}class="active"{% endif %}
+      >Contact</a>
+    </li>
+  </ul>
+
+  <div class="nav-actions">
+    <div class="lang">
+      <a href="#">KH / EN</a>
+    </div>
+
+    <div class="nav-auth">
+      <a href="{% url 'login' %}" class="btn btn-login">Login</a>
+      <a href="{% url 'register' %}" class="btn btn-signup">Sign Up</a>
+    </div>
+  </div>
+</nav>
+{% endwith %}

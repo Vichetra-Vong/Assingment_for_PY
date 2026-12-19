@@ -1,0 +1,28 @@
+<div class="booking-top">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{% url 'index' %}">Home</a>
+    <span>›</span>
+    <a href="{% url 'search' %}">Find Service</a>
+    <span>›</span>
+    <a href="{% url 'service_detail' %}">Service Details</a>
+    <span>›</span>
+    <strong>Book Appointment</strong>
+  </nav>
+
+  <div class="booking-steps">
+    <div class="step-pill done">
+      <span class="num">✓</span>
+      <span>Choose Service</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-pill current">
+      <span class="num">2</span>
+      <span>Schedule &amp; Details</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-pill">
+      <span class="num">3</span>
+      <span>Confirmation</span>
+    </div>
+  </div>
+</div>

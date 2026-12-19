@@ -1,0 +1,91 @@
+<section class="filter-sidebar">
+  <form action="{% url 'search' %}" method="get">
+    <div class="filter-header">
+      <h3>Filters</h3>
+      <button type="reset" class="btn-reset">Reset</button>
+    </div>
+
+    <div class="filter-group">
+      <h4>Service Category</h4>
+      <label class="check-item">
+        <input type="checkbox" name="category" value="Electrician" />
+        <span>Electrician</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" name="category" value="Plumber" />
+        <span>Plumber</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" name="category" value="Cleaning" />
+        <span>Home Cleaning</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" name="category" value="Computer Repair" />
+        <span>Computer Repair</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" name="category" value="Painting" />
+        <span>Painting</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" name="category" value="Carpentry" />
+        <span>Carpentry</span>
+      </label>
+    </div>
+
+    <div class="filter-group">
+      <h4>Price Range (USD)</h4>
+      <div class="price-inputs">
+        <input
+          type="number"
+          name="min_price"
+          min="0"
+          placeholder="Min $"
+          aria-label="Minimum price"
+        />
+        <span>—</span>
+        <input
+          type="number"
+          name="max_price"
+          min="0"
+          placeholder="Max $"
+          aria-label="Maximum price"
+        />
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <h4>Minimum Rating</h4>
+      <label class="check-item">
+        <input type="radio" name="rating" value="4.5" />
+        <span>4.5 ⭐ &amp; above</span>
+      </label>
+      <label class="check-item">
+        <input type="radio" name="rating" value="4.0" />
+        <span>4.0 ⭐ &amp; above</span>
+      </label>
+      <label class="check-item">
+        <input type="radio" name="rating" value="3.5" />
+        <span>3.5 ⭐ &amp; above</span>
+      </label>
+      <label class="check-item">
+        <input type="radio" name="rating" value="all" checked />
+        <span>Any Rating</span>
+      </label>
+    </div>
+
+    <div class="filter-group">
+      <h4>Provider Status</h4>
+      <label class="check-item">
+        <input type="checkbox" name="verified" value="1" checked />
+        <span>Verified Professionals</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" name="available_today" value="1" />
+        <span>Available Today</span>
+      </label>
+    </div>
+
+    <button type="submit" class="btn-apply">Apply Filters</button>
+  </form>
+</section>

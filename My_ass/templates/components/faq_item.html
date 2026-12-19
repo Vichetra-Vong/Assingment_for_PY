@@ -1,0 +1,7 @@
+<details class="{{ item_class|default:'faq-item' }}"{% if faq.open %} open{% endif %}>
+  <summary>
+    {{ faq.question }}
+    {% if show_icon %}<i class="fa-solid fa-chevron-down"></i>{% endif %}
+  </summary>
+  <p>{% if faq.answer_html %}{{ faq.answer_html|safe }}{% else %}{{ faq.answer }}{% endif %}</p>
+</details>

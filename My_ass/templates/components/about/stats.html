@@ -1,0 +1,15 @@
+<section class="stats-section">
+  <div class="stats-header">
+    <p class="stats-subtitle">STATISTICS STRIP</p>
+  </div>
+  <div class="stats-strip">
+    <div class="stats-container">
+      {% for stat in stats %}
+      <div class="stat-item">
+        <h3 class="stat-number">{{ stat.number }}</h3>
+        <p class="stat-label">{{ stat.label }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

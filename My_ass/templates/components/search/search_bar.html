@@ -1,0 +1,36 @@
+<section class="search-hero">
+  <div class="search-hero-inner">
+    <h2>Find Trusted Local Services</h2>
+    <p>Search skilled, verified professionals near you across Cambodia</p>
+
+    <form class="search-box" action="{% url 'search' %}" method="get">
+      <div class="search-field">
+        <span class="field-icon">🔍</span>
+        <input
+          type="text"
+          name="service"
+          placeholder="What service are you looking for? (e.g., Electrician, Plumber)"
+          aria-label="Service keyword"
+        />
+      </div>
+
+      <div class="search-divider"></div>
+
+      <div class="location-field">
+        <span class="field-icon">📍</span>
+        <select name="location" aria-label="Select location">
+          <option value="">All Locations</option>
+          <option value="Battambang">Battambang</option>
+          <option value="Phnom Penh">Phnom Penh</option>
+          <option value="Siem Reap">Siem Reap</option>
+          <option value="Preah Sihanouk">Preah Sihanouk</option>
+          <option value="Kampong Cham">Kampong Cham</option>
+          <option value="Kampot">Kampot</option>
+          <option value="Banteay Meanchey">Banteay Meanchey</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-search">Search</button>
+    </form>
+  </div>
+</section>

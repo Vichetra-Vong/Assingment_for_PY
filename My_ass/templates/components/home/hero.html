@@ -1,0 +1,42 @@
+<!-- Home Hero Header Component -->
+<header class="header">
+  <div class="header-content">
+    <h1>Find Trusted Services Near You</h1>
+    <p class="header-desc">
+      Connect with verified, skilled local professionals in Cambodia for
+      home repair, cleaning, maintenance, and more.
+    </p>
+
+    <form class="search-bar" action="{% url 'search' %}" method="get">
+      <div class="input-group">
+        <span class="input-icon">🔍</span>
+        <input
+          type="text"
+          name="service"
+          placeholder="What service do you need?"
+          aria-label="Service needed"
+        />
+      </div>
+      <div class="divider"></div>
+
+      <div class="input-group">
+        <input
+          type="text"
+          name="location"
+          placeholder="Location (e.g., Battambang)"
+          aria-label="Location"
+        />
+      </div>
+
+      <button type="submit" class="search-btn">Search Service</button>
+    </form>
+
+    <div class="popular-searches">
+      <span>Popular:</span>
+      <a href="{% url 'search' %}?service=Plumbing">Plumbing</a>
+      <a href="{% url 'search' %}?service=Electrician">Electrician</a>
+      <a href="{% url 'search' %}?service=Cleaning">Cleaning</a>
+      <a href="{% url 'search' %}?service=AC%20Repair">AC Repair</a>
+    </div>
+  </div>
+</header>

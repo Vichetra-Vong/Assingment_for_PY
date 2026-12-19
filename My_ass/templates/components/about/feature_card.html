@@ -1,0 +1,5 @@
+{% load static %}
+<div class="card {{ feature.css_class }}">
+  <img src="{% static feature.icon %}" alt="{{ feature.alt }}" />
+  <h2>{% if feature.title_html %}{{ feature.title_html|safe }}{% else %}{{ feature.title }}{% endif %}</h2>
+</div>

@@ -1,0 +1,21 @@
+{% load static %}
+<article class="spotlight-card">
+  <div class="spotlight-top">
+    <img
+      src="{% static provider.avatar %}"
+      alt="{{ provider.name }}"
+      class="spotlight-avatar"
+    />
+    <div>
+      <h3>{{ provider.name }}</h3>
+      <span class="spotlight-role">{{ provider.role }}</span>
+      <p class="spotlight-city">📍 {{ provider.city }} &bull; {{ provider.exp }}</p>
+    </div>
+    <span class="spotlight-rating">{{ provider.rating }} ⭐</span>
+  </div>
+  <p class="spotlight-quote">"{{ provider.quote }}"</p>
+  <div class="spotlight-meta">
+    <span>✓ {{ provider.jobs }} Jobs Completed</span>
+    <a href="{% url 'service_detail' %}">View Services &rarr;</a>
+  </div>
+</article>

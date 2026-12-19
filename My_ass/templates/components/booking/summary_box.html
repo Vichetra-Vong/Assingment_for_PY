@@ -1,0 +1,53 @@
+{% load static %}
+<aside class="summary-sidebar">
+  <div class="summary-card">
+    <h3>Booking Summary</h3>
+
+    <div class="summary-service">
+      <img
+        src="{% static 'asset/images/categories-image/electrician.jpg' %}"
+        alt="Selected Service"
+        class="summary-thumb"
+      />
+      <div class="summary-service-info">
+        <span class="summary-badge">✓ Verified Service</span>
+        <h4>Professional Home Service</h4>
+        <p>Sokha Electric Co. &bull; 4.9 ⭐</p>
+      </div>
+    </div>
+
+    <div class="summary-rows">
+      <div class="summary-row">
+        <span>Selected Package</span>
+        <strong id="sum-package">Standard Repair</strong>
+      </div>
+      <div class="summary-row">
+        <span>Date</span>
+        <strong id="sum-date">Select a date</strong>
+      </div>
+      <div class="summary-row">
+        <span>Time Slot</span>
+        <strong id="sum-time">09:00 AM</strong>
+      </div>
+      <div class="summary-row">
+        <span>Service Fee</span>
+        <strong id="sum-fee">$35.00</strong>
+      </div>
+      <div class="summary-row">
+        <span>Booking Fee</span>
+        <strong class="free-text">$0.00 (Free)</strong>
+      </div>
+    </div>
+
+    <div class="summary-total">
+      <span>Estimated Total</span>
+      <strong id="sum-total">$35.00</strong>
+    </div>
+
+    <ul class="summary-guarantees">
+      <li>✓ Background-checked local professional</li>
+      <li>✓ Free rescheduling or cancellation</li>
+      <li>✓ 30-day workmanship satisfaction guarantee</li>
+    </ul>
+  </div>
+</aside>

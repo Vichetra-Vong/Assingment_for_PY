@@ -88,7 +88,7 @@
   width: 0%;
   height: 2px;
   background-color: var(--primary);
-  transform: width 0.25s ease;
+  transition: width 0.25s ease;
 }
 
 .nav-menu li a:hover::after,
@@ -132,7 +132,7 @@
   display: inline-block;
   text-decoration: none;
   font-size: 0.9rem;
-  font-family: 600;
+  font-weight: 600;
   padding: 0.5rem 1.2rem;
   border-radius: 8px;
   cursor: pointer;
@@ -147,7 +147,6 @@
 }
 
 .btn-login:hover {
-  background-color: var(--);
   background-color: var(--surface-secondary);
   border: 1px solid var(--primary);
 }

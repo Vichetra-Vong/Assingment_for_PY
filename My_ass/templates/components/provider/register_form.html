@@ -1,0 +1,127 @@
+<section id="apply-form" class="apply-section">
+  <div class="apply-wrapper">
+    <div class="apply-info">
+      <span class="section-tag">BECOME A PROVIDER</span>
+      <h2>Apply to Join ServiceFinder KH</h2>
+      <p>
+        Registration is <strong>100% free</strong>. Complete the form and
+        our onboarding team will contact you within 24 hours to activate
+        your provider profile.
+      </p>
+
+      <ul class="apply-checklist">
+        <li>No upfront registration or monthly subscription fee</li>
+        <li>Dedicated local support in Khmer &amp; English</li>
+        <li>Instant profile page to showcase your services &amp; photos</li>
+        <li>Direct booking requests from verified customers</li>
+      </ul>
+    </div>
+
+    <form class="provider-form">
+      <h3>Provider Registration Form</h3>
+
+      <div class="form-row">
+        <div class="field-group">
+          <label for="full-name">Full Name *</label>
+          <input
+            type="text"
+            id="full-name"
+            name="full_name"
+            placeholder="e.g., Sokha Ny"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="phone">Phone Number *</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="e.g., +855 12 345 678"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="city">Primary Location *</label>
+          <select id="city" name="city" required>
+            <option value="">Select City / Province</option>
+            <option value="Phnom Penh">Phnom Penh</option>
+            <option value="Battambang">Battambang</option>
+            <option value="Siem Reap">Siem Reap</option>
+            <option value="Preah Sihanouk">Preah Sihanouk</option>
+            <option value="Kampong Cham">Kampong Cham</option>
+            <option value="Kampot">Kampot</option>
+            <option value="Banteay Meanchey">Banteay Meanchey</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field-group">
+          <label for="category">Service Category *</label>
+          <select id="category" name="category" required>
+            <option value="">Select Main Service</option>
+            <option value="Electrician">Electrician</option>
+            <option value="Plumber">Plumber</option>
+            <option value="Home Cleaning">Home Cleaning</option>
+            <option value="Air Conditioner">Air Conditioner Repair</option>
+            <option value="Computer Repair">Computer Repair</option>
+            <option value="Painting">Painting</option>
+            <option value="Carpentry">Carpentry</option>
+            <option value="Construction">Construction &amp; Roofing</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="experience">Years of Experience *</label>
+          <select id="experience" name="experience" required>
+            <option value="1-2">1 – 2 Years</option>
+            <option value="3-5" selected>3 – 5 Years</option>
+            <option value="5+">5+ Years</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="starting-rate">Starting Service Rate (USD) *</label>
+        <input
+          type="number"
+          id="starting-rate"
+          name="starting_rate"
+          min="1"
+          placeholder="e.g., 15"
+          required
+        />
+      </div>
+
+      <div class="field-group">
+        <label for="bio">Describe Your Skills &amp; Services *</label>
+        <textarea
+          id="bio"
+          name="bio"
+          rows="4"
+          placeholder="Tell customers about your skills, tools, certifications, and services offered..."
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit-provider">
+        Submit Provider Application
+      </button>
+    </form>
+  </div>
+</section>
