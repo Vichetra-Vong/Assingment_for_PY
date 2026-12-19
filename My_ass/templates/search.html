@@ -1,46 +1,14 @@
+{% extends 'base.html' %}
 {% load static %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Find Services | ServiceFinder KH</title>
-    <link rel="icon" href="{% static 'asset/images/logo.jpg' %}" />
-    <link rel="stylesheet" href="{% static 'css/navbar.css' %}" />
-    <link rel="stylesheet" href="{% static 'css/search.css' %}" />
-    <link rel="stylesheet" href="{% static 'css/footer.css' %}" />
-  </head>
-  <body>
-    <!-- Navbar -->
-    <nav class="navbar">
-      <a href="{% url 'index' %}" class="nav-logo">
-        <img src="{% static 'asset/images/logo.jpg' %}" alt="ServiceFinder" />
-        <h1>ServiceFinder <span>KH</span></h1>
-        <p>Find Trusted Local Service Easily</p>
-      </a>
 
-      <ul class="nav-menu">
-        <li><a href="{% url 'index' %}">Home</a></li>
-        <li><a href="{% url 'search' %}" class="active">Find Service</a></li>
-        <li><a href="{% url 'categories' %}">Categories</a></li>
-        <li><a href="{% url 'provider' %}">Become a Provider</a></li>
-        <li><a href="{% url 'about' %}">About Us</a></li>
-        <li><a href="{% url 'contact' %}">Contact</a></li>
-      </ul>
+{% block title %}Find Services | ServiceFinder KH{% endblock %}
 
-      <div class="nav-actions">
-        <div class="lang">
-          <a href="#">KH / EN</a>
-        </div>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/search.css' %}" />
+{% endblock %}
 
-        <div class="nav-auth">
-          <a href="{% url 'login' %}" class="btn btn-login">Login</a>
-          <a href="{% url 'register' %}" class="btn btn-signup">Sign Up</a>
-        </div>
-      </div>
-    </nav>
-
-    <!-- SearchBar and Combox Location -->
+{% block content %}
+<!-- SearchBar and Combox Location -->
     <section class="search-hero">
       <div class="search-hero-inner">
         <h2>Find Trusted Local Services</h2>
@@ -183,284 +151,26 @@
       <section class="results-section">
         <div class="results-toolbar">
           <p class="results-count">
-            Showing <strong>6</strong> available services
+            Showing <strong>{{ services|length }}</strong> available services
           </p>
 
           <div class="sort-box">
             <label for="sort-select">Sort by:</label>
             <select id="sort-select" name="sort">
-              <option value="recommended">Recommended</option>
-              <option value="rating">Highest Rated</option>
-              <option value="price-low">Price: Low to High</option>
-              <option value="price-high">Price: High to Low</option>
+              <option value="recommended"{% if sort_by == 'recommended' %} selected{% endif %}>Recommended</option>
+              <option value="rating"{% if sort_by == 'rating' %} selected{% endif %}>Highest Rated</option>
+              <option value="price-low"{% if sort_by == 'price-low' %} selected{% endif %}>Price: Low to High</option>
+              <option value="price-high"{% if sort_by == 'price-high' %} selected{% endif %}>Price: High to Low</option>
             </select>
           </div>
         </div>
 
         <div class="provider-service-grid">
-          <!-- Card 1 -->
-          <article class="service-item-card">
-            <div class="card-thumb">
-              <img
-                src="{% static 'asset/images/categories-image/electrician.jpg' %}"
-                alt="Electrical Wiring & Repair"
-              />
-              <span class="badge-category">Electrician</span>
-              <span class="badge-verified">✓ Verified</span>
-            </div>
-
-            <div class="card-content">
-              <div class="provider-row">
-                <img
-                  src="{% static 'asset/images/naruto.jpg' %}"
-                  alt="Sokha Ny"
-                  class="provider-mini-avatar"
-                />
-                <div class="provider-info">
-                  <span class="provider-title">Sokha Ny</span>
-                  <span class="provider-city">📍 Phnom Penh</span>
-                </div>
-                <span class="rating-pill">4.9 ⭐ (48)</span>
-              </div>
-
-              <h3 class="service-name">Home Electrical Wiring &amp; Repair</h3>
-              <p class="service-desc">
-                Safe installation, breaker troubleshooting, lighting setup, and
-                emergency electrical repair.
-              </p>
-
-              <div class="card-footer">
-                <div class="service-price">
-                  <span>Starting at</span>
-                  <strong>$15</strong>
-                </div>
-                <div class="card-btns">
-                  <a href="{% url 'service_detail' %}" class="btn-detail">Details</a>
-                  <a href="{% url 'booking' %}" class="btn-book">Book Now</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="service-item-card">
-            <div class="card-thumb">
-              <img
-                src="{% static 'asset/images/categories-image/plumber.jpg' %}"
-                alt="Pipe Leak & Bathroom Plumbing"
-              />
-              <span class="badge-category">Plumber</span>
-              <span class="badge-verified">✓ Verified</span>
-            </div>
-
-            <div class="card-content">
-              <div class="provider-row">
-                <img
-                  src="{% static 'asset/images/kakashi.jpg' %}"
-                  alt="Vandeth Kem"
-                  class="provider-mini-avatar"
-                />
-                <div class="provider-info">
-                  <span class="provider-title">Vandeth Kem</span>
-                  <span class="provider-city">📍 Battambang</span>
-                </div>
-                <span class="rating-pill">4.8 ⭐ (36)</span>
-              </div>
-
-              <h3 class="service-name">Pipe Leak &amp; Bathroom Plumbing</h3>
-              <p class="service-desc">
-                Fast leak detection, water pump installation, drain cleaning,
-                and bathroom fixture fitting.
-              </p>
-
-              <div class="card-footer">
-                <div class="service-price">
-                  <span>Starting at</span>
-                  <strong>$12</strong>
-                </div>
-                <div class="card-btns">
-                  <a href="{% url 'service_detail' %}" class="btn-detail">Details</a>
-                  <a href="{% url 'booking' %}" class="btn-book">Book Now</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="service-item-card">
-            <div class="card-thumb">
-              <img
-                src="{% static 'asset/images/categories-image/cleaning.jpg' %}"
-                alt="Deep Home & Office Cleaning"
-              />
-              <span class="badge-category">Cleaning</span>
-              <span class="badge-verified">✓ Verified</span>
-            </div>
-
-            <div class="card-content">
-              <div class="provider-row">
-                <img
-                  src="{% static 'asset/images/sasuke.jpg' %}"
-                  alt="Srey Pich"
-                  class="provider-mini-avatar"
-                />
-                <div class="provider-info">
-                  <span class="provider-title">Srey Pich</span>
-                  <span class="provider-city">📍 Phnom Penh</span>
-                </div>
-                <span class="rating-pill">4.9 ⭐ (62)</span>
-              </div>
-
-              <h3 class="service-name">Deep Home &amp; Office Cleaning</h3>
-              <p class="service-desc">
-                Thorough room sanitization, kitchen and bathroom scrubbing, and
-                move-in/move-out cleaning packages.
-              </p>
-
-              <div class="card-footer">
-                <div class="service-price">
-                  <span>Starting at</span>
-                  <strong>$20</strong>
-                </div>
-                <div class="card-btns">
-                  <a href="{% url 'service_detail' %}" class="btn-detail">Details</a>
-                  <a href="{% url 'booking' %}" class="btn-book">Book Now</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 4 -->
-          <article class="service-item-card">
-            <div class="card-thumb">
-              <img
-                src="{% static 'asset/images/categories-image/computer-repair.jpg' %}"
-                alt="Laptop & PC Repair"
-              />
-              <span class="badge-category">Computer Repair</span>
-              <span class="badge-verified">✓ Verified</span>
-            </div>
-
-            <div class="card-content">
-              <div class="provider-row">
-                <img
-                  src="{% static 'asset/images/naruto.jpg' %}"
-                  alt="Dara Chan"
-                  class="provider-mini-avatar"
-                />
-                <div class="provider-info">
-                  <span class="provider-title">Dara Chan</span>
-                  <span class="provider-city">📍 Siem Reap</span>
-                </div>
-                <span class="rating-pill">4.7 ⭐ (29)</span>
-              </div>
-
-              <h3 class="service-name">Laptop &amp; Desktop Troubleshooting</h3>
-              <p class="service-desc">
-                Windows/macOS installation, SSD &amp; RAM upgrades, virus
-                removal, and home Wi-Fi setup.
-              </p>
-
-              <div class="card-footer">
-                <div class="service-price">
-                  <span>Starting at</span>
-                  <strong>$10</strong>
-                </div>
-                <div class="card-btns">
-                  <a href="{% url 'service_detail' %}" class="btn-detail">Details</a>
-                  <a href="{% url 'booking' %}" class="btn-book">Book Now</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 5 -->
-          <article class="service-item-card">
-            <div class="card-thumb">
-              <img
-                src="{% static 'asset/images/categories-image/painting.jpg' %}"
-                alt="Interior & Exterior Painting"
-              />
-              <span class="badge-category">Painting</span>
-              <span class="badge-verified">✓ Verified</span>
-            </div>
-
-            <div class="card-content">
-              <div class="provider-row">
-                <img
-                  src="{% static 'asset/images/kakashi.jpg' %}"
-                  alt="Rithy Keo"
-                  class="provider-mini-avatar"
-                />
-                <div class="provider-info">
-                  <span class="provider-title">Rithy Keo</span>
-                  <span class="provider-city">📍 Battambang</span>
-                </div>
-                <span class="rating-pill">4.8 ⭐ (24)</span>
-              </div>
-
-              <h3 class="service-name">Interior &amp; Exterior Wall Painting</h3>
-              <p class="service-desc">
-                Clean surface preparation, waterproof exterior coating, and
-                smooth modern interior finishes.
-              </p>
-
-              <div class="card-footer">
-                <div class="service-price">
-                  <span>Starting at</span>
-                  <strong>$25</strong>
-                </div>
-                <div class="card-btns">
-                  <a href="{% url 'service_detail' %}" class="btn-detail">Details</a>
-                  <a href="{% url 'booking' %}" class="btn-book">Book Now</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 6 -->
-          <article class="service-item-card">
-            <div class="card-thumb">
-              <img
-                src="{% static 'asset/images/categories-image/carpentry.jpg' %}"
-                alt="Custom Woodwork & Furniture Repair"
-              />
-              <span class="badge-category">Carpentry</span>
-              <span class="badge-verified">✓ Verified</span>
-            </div>
-
-            <div class="card-content">
-              <div class="provider-row">
-                <img
-                  src="{% static 'asset/images/sasuke.jpg' %}"
-                  alt="Bopha Meas"
-                  class="provider-mini-avatar"
-                />
-                <div class="provider-info">
-                  <span class="provider-title">Bopha Meas</span>
-                  <span class="provider-city">📍 Kampong Cham</span>
-                </div>
-                <span class="rating-pill">4.9 ⭐ (31)</span>
-              </div>
-
-              <h3 class="service-name">Door, Cabinet &amp; Furniture Repair</h3>
-              <p class="service-desc">
-                Custom shelving, wooden door alignment, cabinet hinge repair,
-                and home woodwork projects.
-              </p>
-
-              <div class="card-footer">
-                <div class="service-price">
-                  <span>Starting at</span>
-                  <strong>$18</strong>
-                </div>
-                <div class="card-btns">
-                  <a href="{% url 'service_detail' %}" class="btn-detail">Details</a>
-                  <a href="{% url 'booking' %}" class="btn-book">Book Now</a>
-                </div>
-              </div>
-            </div>
-          </article>
+          {% for service in services %}
+            {% include 'components/service_listing_card.html' %}
+          {% empty %}
+            <p class="sf-empty-msg">No services available yet.</p>
+          {% endfor %}
         </div>
 
         <!-- Pagination -->
@@ -473,72 +183,8 @@
         </div>
       </section>
     </main>
+{% endblock %}
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-brand">
-          <h2>ServiceFinder <span>KH</span></h2>
-          <p>
-            Connecting homeowners and businesses in Cambodia with verified,
-            skilled local service professionals.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Resources</h4>
-          <a href="{% url 'index' %}">Home Page</a>
-          <a href="{% url 'search' %}">Find Service</a>
-          <a href="{% url 'provider' %}">Become a Provider</a>
-          <a href="{% url 'categories' %}">Categories</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>Categories</h4>
-          <a href="{% url 'search' %}?service=Electrician">Electrician</a>
-          <a href="{% url 'search' %}?service=Plumber">Plumber</a>
-          <a href="{% url 'search' %}?service=Cleaning">Home Cleaning</a>
-          <a href="{% url 'search' %}?service=Air Conditioner">Air Conditioner</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>Company</h4>
-          <a href="{% url 'about' %}">About Us</a>
-          <a href="{% url 'contact' %}">Contact</a>
-          <a href="{% url 'login' %}">Login</a>
-          <a href="{% url 'register' %}">Register</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>Contact Info</h4>
-          <p class="footer-contact-item">📞 +855 97 673 629</p>
-          <p class="footer-contact-item">📍 Battambang / Phnom Penh</p>
-          <div class="social-links">
-            <a href="#" aria-label="Facebook">
-              <img src="{% static 'asset/icons/facebook.png' %}" alt="Facebook" />
-            </a>
-            <a href="#" aria-label="Telegram">
-              <img src="{% static 'asset/icons/telegram.png' %}" alt="Telegram" />
-            </a>
-            <a href="#" aria-label="TikTok">
-              <img src="{% static 'asset/icons/tiktok.png' %}" alt="TikTok" />
-            </a>
-            <a href="#" aria-label="X">
-              <img src="{% static 'asset/icons/x.png' %}" alt="X" />
-            </a>
-            <a href="mailto:info@servicefinderkh.com" aria-label="Email">
-              <img src="{% static 'asset/icons/gmail.png' %}" alt="Gmail" />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2026 ServiceFinder KH. All rights reserved.</p>
-      </div>
-    </footer>
-
-    <script src="{% static 'js/main.js' %}"></script>
-    <script src="{% static 'js/search.js' %}"></script>
-  </body>
-</html>
+{% block extra_js %}
+<script src="{% static 'js/search.js' %}"></script>
+{% endblock %}

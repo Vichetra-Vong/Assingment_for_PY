@@ -1,46 +1,14 @@
+{% extends 'base.html' %}
 {% load static %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Electrical Repair &amp; Troubleshooting | ServiceFinder KH</title>
-    <link rel="icon" href="{% static 'asset/images/logo.jpg' %}" />
-    <link rel="stylesheet" href="{% static 'css/navbar.css' %}" />
-    <link rel="stylesheet" href="{% static 'css/service.css' %}" />
-    <link rel="stylesheet" href="{% static 'css/footer.css' %}" />
-  </head>
-  <body>
-    <!-- Shared Top Navbar -->
-    <nav class="navbar">
-      <a href="{% url 'index' %}" class="nav-logo">
-        <img src="{% static 'asset/images/logo.jpg' %}" alt="ServiceFinder" />
-        <h1>ServiceFinder <span>KH</span></h1>
-        <p>Find Trusted Local Service Easily</p>
-      </a>
 
-      <ul class="nav-menu">
-        <li><a href="{% url 'index' %}">Home</a></li>
-        <li><a href="{% url 'search' %}" class="active">Find Service</a></li>
-        <li><a href="{% url 'categories' %}">Categories</a></li>
-        <li><a href="{% url 'provider' %}">Become a Provider</a></li>
-        <li><a href="{% url 'about' %}">About Us</a></li>
-        <li><a href="{% url 'contact' %}">Contact</a></li>
-      </ul>
+{% block title %}{% if service %}{{ service.title }}{% else %}Service Details{% endif %} | ServiceFinder KH{% endblock %}
 
-      <div class="nav-actions">
-        <div class="lang">
-          <a href="#">KH / EN</a>
-        </div>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/service.css' %}" />
+{% endblock %}
 
-        <div class="nav-auth">
-          <a href="{% url 'login' %}" class="btn btn-login">Login</a>
-          <a href="{% url 'register' %}" class="btn btn-signup">Sign Up</a>
-        </div>
-      </div>
-    </nav>
-
-    <!-- Main Page Content -->
+{% block content %}
+<!-- Main Page Content -->
     <main class="service-detail-page">
       <!-- Breadcrumb Navigation -->
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -60,25 +28,25 @@
         <div class="service-main-column">
           <!-- Service Title & Provider Metadata -->
           <section class="service-header">
-            <span class="category-pill">Electrical Services</span>
-            <h1>Professional Electrical Repair &amp; Troubleshooting</h1>
+            <span class="category-pill">{% if service and service.category %}{{ service.category.name }}{% else %}Electrical Services{% endif %}</span>
+            <h1>{% if service %}{{ service.title }}{% else %}Professional Electrical Repair &amp; Troubleshooting{% endif %}</h1>
 
             <div class="provider-meta">
               <a href="{% url 'provider' %}" class="provider-info">
                 <img
-                  src="{% static 'asset/images/naruto.jpg' %}"
-                  alt="Sokha Electric Co."
+                  src="{% if service %}{% static service.provider.avatar %}{% else %}{% static 'asset/images/naruto.jpg' %}{% endif %}"
+                  alt="{% if service %}{{ service.provider.name }}{% else %}Sokha Electric Co.{% endif %}"
                   class="avatar"
                 />
                 <div>
-                  <span class="provider-name">Sokha Electric Co.</span>
+                  <span class="provider-name">{% if service %}{{ service.provider.name }}{% else %}Sokha Electric Co.{% endif %}</span>
                   <span class="badge-verified">✓ Verified</span>
                 </div>
               </a>
 
               <div class="service-stats">
-                <span class="rating">⭐ 4.9 (120 reviews)</span>
-                <span class="location">📍 Phnom Penh</span>
+                <span class="rating">⭐ {% if service %}{{ service.rating }} ({{ service.reviews_count }} reviews){% else %}4.9 (120 reviews){% endif %}</span>
+                <span class="location">📍 {% if service %}{{ service.city }}{% else %}Phnom Penh{% endif %}</span>
                 <span class="duration">⏱ 1–2 Hours</span>
               </div>
             </div>
@@ -87,8 +55,8 @@
           <!-- Hero Media Image -->
           <div class="service-media">
             <img
-              src="{% static 'asset/images/categories-image/electrician.jpg' %}"
-              alt="Electrician inspecting circuit breaker panel"
+              src="{% if service %}{% static service.image %}{% else %}{% static 'asset/images/categories-image/electrician.jpg' %}{% endif %}"
+              alt="{% if service %}{{ service.title }}{% else %}Electrician inspecting circuit breaker panel{% endif %}"
             />
           </div>
 
@@ -274,128 +242,16 @@
         </div>
 
         <div class="reviews-grid">
-          <article class="review-item">
-            <img
-              src="{% static 'asset/images/kakashi.jpg' %}"
-              alt="Sophy T."
-              class="reviewer-avatar"
-            />
-            <div class="review-content">
-              <div class="review-top">
-                <strong>Sophy T.</strong>
-                <span class="review-stars">5.0 ⭐</span>
-              </div>
-              <p>
-                Arrived right on time, found the short circuit in 15 minutes,
-                and fixed our kitchen outlets cleanly!
-              </p>
-            </div>
-          </article>
-
-          <article class="review-item">
-            <img
-              src="{% static 'asset/images/sasuke.jpg' %}"
-              alt="Dara R."
-              class="reviewer-avatar"
-            />
-            <div class="review-content">
-              <div class="review-top">
-                <strong>Dara R.</strong>
-                <span class="review-stars">5.0 ⭐</span>
-              </div>
-              <p>
-                Very professional technician and clear upfront pricing with no
-                surprise charges.
-              </p>
-            </div>
-          </article>
-
-          <article class="review-item">
-            <img
-              src="{% static 'asset/images/naruto.jpg' %}"
-              alt="Bopha D."
-              class="reviewer-avatar"
-            />
-            <div class="review-content">
-              <div class="review-top">
-                <strong>Bopha D.</strong>
-                <span class="review-stars">4.9 ⭐</span>
-              </div>
-              <p>
-                Replaced our faulty circuit breaker safely and tested every room
-                before leaving. Highly recommended!
-              </p>
-            </div>
-          </article>
+          {% for review in reviews %}
+            {% include 'components/review_card.html' %}
+          {% empty %}
+            <p class="sf-empty-msg">No reviews yet for this service. Be the first to book and review!</p>
+          {% endfor %}
         </div>
       </section>
     </main>
+{% endblock %}
 
-    <!-- Shared Footer -->
-    <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-brand">
-          <h2>ServiceFinder <span>KH</span></h2>
-          <p>
-            Connecting homeowners and businesses in Cambodia with verified,
-            skilled local service professionals.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Resources</h4>
-          <a href="{% url 'index' %}">Home Page</a>
-          <a href="{% url 'search' %}">Find Service</a>
-          <a href="{% url 'provider' %}">Become a Provider</a>
-          <a href="{% url 'categories' %}">Categories</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>Categories</h4>
-          <a href="{% url 'search' %}?service=Electrician">Electrician</a>
-          <a href="{% url 'search' %}?service=Plumber">Plumber</a>
-          <a href="{% url 'search' %}?service=Cleaning">Home Cleaning</a>
-          <a href="{% url 'search' %}?service=Air Conditioner">Air Conditioner</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>Company</h4>
-          <a href="{% url 'about' %}">About Us</a>
-          <a href="{% url 'contact' %}">Contact</a>
-          <a href="{% url 'login' %}">Login</a>
-          <a href="{% url 'register' %}">Register</a>
-        </div>
-
-        <div class="footer-col">
-          <h4>Contact Info</h4>
-          <p class="footer-contact-item">📞 +855 97 673 629</p>
-          <p class="footer-contact-item">📍 Battambang / Phnom Penh</p>
-          <div class="social-links">
-            <a href="#" aria-label="Facebook">
-              <img src="{% static 'asset/icons/facebook.png' %}" alt="Facebook" />
-            </a>
-            <a href="#" aria-label="Telegram">
-              <img src="{% static 'asset/icons/telegram.png' %}" alt="Telegram" />
-            </a>
-            <a href="#" aria-label="TikTok">
-              <img src="{% static 'asset/icons/tiktok.png' %}" alt="TikTok" />
-            </a>
-            <a href="#" aria-label="X">
-              <img src="{% static 'asset/icons/x.png' %}" alt="X" />
-            </a>
-            <a href="mailto:info@servicefinderkh.com" aria-label="Email">
-              <img src="{% static 'asset/icons/gmail.png' %}" alt="Gmail" />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2026 ServiceFinder KH. All rights reserved.</p>
-      </div>
-    </footer>
-
-    <script src="{% static 'js/main.js' %}"></script>
-    <script src="{% static 'js/service-detail.js' %}"></script>
-  </body>
-</html>
+{% block extra_js %}
+<script src="{% static 'js/service-detail.js' %}"></script>
+{% endblock %}

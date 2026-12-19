@@ -1,0 +1,22 @@
+{% load static %}
+<!-- Reusable CTA Banner Component -->
+<section class="cta-section">
+  <div class="cta-banner">
+    <div class="cta-image">
+      <img
+        src="{% static 'asset/images/hero-squad.png' %}"
+        alt="Skilled service professionals"
+      />
+    </div>
+    <div class="cta-content">
+      <h2>{{ title|default:"Grow Your Business With ServiceFinder KH" }}</h2>
+      <p>
+        {{ subtitle|default:"Join hundreds of trusted local professionals across Cambodia and connect with new customers every day." }}
+      </p>
+      <div class="cta-actions">
+        <a href="{% url 'register' %}" class="btn-cta-primary">Register Now</a>
+        <a href="{% url 'about' %}" class="btn-cta-secondary">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>

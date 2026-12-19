@@ -1,0 +1,7 @@
+{% load static %}
+<a href="{% url 'search' %}?service={{ query|default:name|urlencode }}" class="category-card">
+  <div class="icon-box">
+    <img src="{% static icon %}" alt="{{ name }}" />
+  </div>
+  <span>{{ name }}</span>
+</a>

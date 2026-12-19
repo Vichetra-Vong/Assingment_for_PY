@@ -1,57 +1,63 @@
+{% extends 'base.html' %}
 {% load static %}
-<!doctype html>
-<html lang="km">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>404 - Page Not Found | ServiceFinder KH</title>
-    <link rel="stylesheet" href="{% static 'css/404.css' %}" />
-  </head>
-  <body>
-    <div class="page">
-      <!-- Logo -->
-      <header class="top">
-        <a href="{% url 'index' %}" class="logo">
-          <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"
-            />
-          </svg>
-          <span>Service<span class="blue">Finder</span> KH</span>
-        </a>
-      </header>
 
-      <!-- ផ្នែកកណ្តាល-->
-      <main class="box">
-        <div class="art">
-          <div class="art">
-            <span class="num">404</span>
-            <img
-              src="{% static 'asset/icons/Pricing.png' %}"
-              alt="404 Character"
-              class="pic"
-            />
-          </div>
-        </div>
+{% block html_lang %}km{% endblock %}
+{% block title %}404 - Page Not Found | ServiceFinder KH{% endblock %}
 
-        <h1 class="title">Oops! Page Not Found.</h1>
-        <p class="kh-text">សូមអភ័យទោស ទំព័រដែលអ្នកកំពុងស្វែងរកមិនមានទេ។</p>
-        <p class="en-text">
-          The page you are looking for might have been moved or does not exist.
-        </p>
+{% block base_css %}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/404.css' %}" />
+{% endblock %}
 
-        <div class="btns">
-          <a href="{% url 'index' %}" class="btn btn-primary">Back to Homepage</a>
-          <button onclick="history.back()" class="btn btn-outline">
-            Go Back
-          </button>
-        </div>
-      </main>
+{% block navbar %}{% endblock %}
 
-      <!-- Footer -->
-      <footer class="foot">
-        <p>&copy; 2026 ServiceFinder KH. All rights reserved.</p>
-      </footer>
+{% block content %}
+<div class="page">
+  <!-- Logo -->
+  <header class="top">
+    <a href="{% url 'index' %}" class="logo">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"
+        />
+      </svg>
+      <span>Service<span class="blue">Finder</span> KH</span>
+    </a>
+  </header>
+
+  <!-- Center Content -->
+  <main class="box">
+    <div class="art">
+      <div class="art">
+        <span class="num">404</span>
+        <img
+          src="{% static 'asset/icons/Pricing.png' %}"
+          alt="404 Character"
+          class="pic"
+        />
+      </div>
     </div>
-  </body>
-</html>
+
+    <h1 class="title">Oops! Page Not Found.</h1>
+    <p class="kh-text">សូមអភ័យទោស ទំព័រដែលអ្នកកំពុងស្វែងរកមិនមានទេ។</p>
+    <p class="en-text">
+      The page you are looking for might have been moved or does not exist.
+    </p>
+
+    <div class="btns">
+      <a href="{% url 'index' %}" class="btn btn-primary">Back to Homepage</a>
+      <button onclick="history.back()" class="btn btn-outline">
+        Go Back
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="foot">
+    <p>&copy; 2026 ServiceFinder KH. All rights reserved.</p>
+  </footer>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}
+{% block base_js %}{% endblock %}

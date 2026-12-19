@@ -1,0 +1,39 @@
+{% load static %}
+<article class="service-item-card">
+  <div class="card-thumb">
+    <img src="{% static service.image %}" alt="{{ service.title }}" />
+    <span class="badge-category">{{ service.category.name|default:"General" }}</span>
+    {% if service.is_verified %}
+    <span class="badge-verified">✓ Verified</span>
+    {% endif %}
+  </div>
+
+  <div class="card-content">
+    <div class="provider-row">
+      <img
+        src="{% static service.provider.avatar %}"
+        alt="{{ service.provider.name }}"
+        class="provider-mini-avatar"
+      />
+      <div class="provider-info">
+        <span class="provider-title">{{ service.provider.name }}</span>
+        <span class="provider-city">📍 {{ service.city }}</span>
+      </div>
+      <span class="rating-pill">{{ service.rating }} ⭐ ({{ service.reviews_count }})</span>
+    </div>
+
+    <h3 class="service-name">{{ service.title }}</h3>
+    <p class="service-desc">{{ service.description }}</p>
+
+    <div class="card-footer">
+      <div class="service-price">
+        <span>Starting at</span>
+        <strong>${{ service.price|floatformat:0 }}</strong>
+      </div>
+      <div class="card-btns">
+        <a href="{% url 'service_detail_slug' service.slug %}" class="btn-detail">Details</a>
+        <a href="{% url 'booking' %}" class="btn-book">Book Now</a>
+      </div>
+    </div>
+  </div>
+</article>

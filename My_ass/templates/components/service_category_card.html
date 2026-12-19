@@ -1,0 +1,11 @@
+{% load static %}
+<article class="service-card">
+  <img src="{% static image %}" alt="{{ name }}" />
+  <div class="card-body">
+    <h3>{{ name }}</h3>
+    <p class="provider-count">{{ count }}</p>
+    <a href="{% url 'search' %}?service={{ query|default:name|urlencode }}" class="explore-link">
+      Explore Services &rarr;
+    </a>
+  </div>
+</article>

@@ -3,10 +3,6 @@
 (function () {
   "use strict";
 
-  const isSubPage = window.location.pathname.includes("/pages/");
-  const rootPrefix = isSubPage ? "../" : "";
-  const pagesPrefix = isSubPage ? "" : "pages/";
-
   /* -------------------------------------------
      1. Toast Notification Helper (Global)
   ------------------------------------------- */
@@ -39,7 +35,7 @@
   ------------------------------------------- */
   function initNavbarAuth() {
     const authBox = document.querySelector(".nav-auth");
-    if (!authBox) return;
+    if (!authBox || authBox.dataset.djangoAuth === "true") return;
 
     let user = null;
     try {

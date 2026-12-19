@@ -1,46 +1,15 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us</title>
-    <link rel="stylesheet" href="{% static 'css/navbar.css' %}" >
-    <link rel="stylesheet" href="{% static 'css/header.css' %}" >
-    <link rel="stylesheet" href="{% static 'css/contact.css' %}" >
-</head>
-<body>
-    <!-- navbar -->
-    <nav class="navbar">
-      <a href="{% url 'index' %}" class="nav-logo">
-        <img src="{% static 'asset/images/logo.jpg' %}" alt="ServiceFinder" />
-        <h1>ServiceFinder <span>KH</span></h1>
-        <p>Find Trusted Local Service Easily</p>
-      </a>
 
-      <ul class="nav-menu">
-        <li><a href="{% url 'index' %}">Home</a></li>
-        <li><a href="{% url 'search' %}">Find Service</a></li>
-        <li><a href="{% url 'categories' %}">Categories</a></li>
-        <li><a href="{% url 'provider' %}">Become a Provider</a></li>
-        <li><a href="{% url 'about' %}">About Us</a></li>
-        <li><a href="{% url 'contact' %}" class="active">Contact</a></li>
-      </ul>
+{% block title %}Contact Us | ServiceFinder KH{% endblock %}
 
-      <div class="nav-actions">
-        <div class="lang">
-          <a href="#">KH / EN</a>
-        </div>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/header.css' %}" />
+<link rel="stylesheet" href="{% static 'css/contact.css' %}" />
+{% endblock %}
 
-        <div class="nav-auth">
-          <a href="{% url 'login' %}" class="btn btn-login">Login</a>
-          <a href="{% url 'register' %}" class="btn btn-signup">Sign Up</a>
-        </div>
-      </div>
-    </nav>
-
-       
-    <!-- Hero -->
+{% block content %}
+<!-- Hero -->
     <section class="hero">
         <div class="wrap">
         <h1>Get in Touch</h1>
@@ -54,33 +23,34 @@
         <!-- Form Box -->
         <div class="box">
             <h2>Send us a Message</h2>
-            <form action="#" method="get" class="contact-form">
+            <form action="{% url 'contact' %}" method="post" class="contact-form">
+            {% csrf_token %}
             <div class="row">
                 <div class="field">
-                <input type="text" placeholder="Full Name" required />
+                <input type="text" name="full_name" placeholder="Full Name" required />
                 </div>
                 <div class="field">
-                <input type="email" placeholder="Email Address" required />
+                <input type="email" name="email" placeholder="Email Address" required />
                 </div>
             </div>
 
             <div class="row">
                 <div class="field">
-                <input type="tel" placeholder="Phone Number" />
+                <input type="tel" name="phone" placeholder="Phone Number" />
                 </div>
                 <div class="field">
                 <label for="subject" class="label">Subject</label>
-                <select id="subject">
-                    <option value="general">General Inquiry</option>
-                    <option value="support">Customer Support</option>
-                    <option value="provider">Become a Provider</option>
-                    <option value="report">Report a Problem</option>
+                <select id="subject" name="subject">
+                    <option value="General Inquiry">General Inquiry</option>
+                    <option value="Customer Support">Customer Support</option>
+                    <option value="Become a Provider">Become a Provider</option>
+                    <option value="Report a Problem">Report a Problem</option>
                 </select>
                 </div>
             </div>
 
             <div class="field">
-                <textarea rows="5" placeholder="Message" required></textarea>
+                <textarea name="message" rows="5" placeholder="Message" required></textarea>
             </div>
 
             <div class="right">
@@ -175,56 +145,8 @@
         </section>
 
     </main>
+{% endblock %}
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="wrap foot-grid">
-        <div class="col">
-            <a href="#" class="foot-logo">
-            <i class="fa-solid fa-location-dot"></i> ServiceFinder KH
-            </a>
-            <ul>
-            <li><a href="#">Branding</a></li>
-            <li><a href="#">Privacy</a></li>
-            <li><a href="#">Contact Us</a></li>
-            </ul>
-        </div>
-
-        <div class="col">
-            <h4>Platform</h4>
-            <ul>
-            <li><a href="#">Platform</a></li>
-            <li><a href="#">How It Works</a></li>
-            <li><a href="#">Terms of Police</a></li>
-            </ul>
-        </div>
-
-        <div class="col">
-            <h4>Resources</h4>
-            <ul>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Company Notice</a></li>
-            <li><a href="#">Contact</a></li>
-            </ul>
-        </div>
-
-        <div class="col">
-            <h4>Company</h4>
-            <div class="apps">
-            <a href="#" class="app-btn"><i class="fa-brands fa-apple"></i> App Store</a>
-            <a href="#" class="app-btn"><i class="fa-brands fa-google-play"></i> Google Play</a>
-            </div>
-        </div>
-
-        <div class="col foot-end">
-            <p class="made">Made with <i class="fa-solid fa-heart"></i><br>❤️ in Cambodia</p>
-            <p class="copy">© 2026 Copyright ServiceFinder KH</p>
-        </div>
-        </div>
-    </footer>
-
-    <script src="{% static 'js/main.js' %}"></script>
-    <script src="{% static 'js/forms.js' %}"></script>
-</body>
-</html>
-
+{% block extra_js %}
+<script src="{% static 'js/forms.js' %}"></script>
+{% endblock %}

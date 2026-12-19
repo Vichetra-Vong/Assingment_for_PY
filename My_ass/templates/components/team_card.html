@@ -1,0 +1,12 @@
+{% load static %}
+<div class="team-card">
+  <div class="team-img-box">
+    <img src="{% static avatar %}" alt="{{ name }}" />
+  </div>
+  <div class="team-info">
+    <h3 class="team-name">{{ name }}</h3>
+    {% if role %}
+    <p class="team-role">{{ role }}</p>
+    {% endif %}
+  </div>
+</div>

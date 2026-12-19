@@ -341,105 +341,10 @@ textarea {
   padding-top: 10px;
 }
 
-/* Footer */
-.footer {
-  background-color: var(--secondary);
-  color: var(--text-white);
-  padding: 48px 0 36px;
-}
-
-.foot-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1.2fr 1.3fr;
-  gap: 24px;
-}
-
-.foot-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 16px;
-  font-weight: bold;
-  margin-bottom: 14px;
-}
-
-.foot-logo i {
-  color: var(--primary);
-}
-
-.col h4 {
-  font-size: 15px;
-  margin-bottom: 14px;
-}
-
-.col ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.col ul a {
-  font-size: 13.5px;
-  color: var(--text-muted);
-  transition: color 0.2s;
-}
-
-.col ul a:hover {
-  color: var(--text-white);
-}
-
-.apps {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.app-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: #000000;
-  border: 1px solid var(--secondary-light);
-  padding: 6px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-}
-
-.foot-end {
-  text-align: right;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.made {
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-.made i {
-  color: var(--danger);
-}
-
-.copy {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 24px;
-}
-
 /* Responsive */
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
-  }
-
-  .foot-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .foot-end {
-    text-align: left;
   }
 }
 
@@ -449,8 +354,7 @@ textarea {
   }
 
   .row,
-  .faq-list,
-  .foot-grid {
+  .faq-list {
     grid-template-columns: 1fr;
   }
 }

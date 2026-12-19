@@ -1,79 +1,84 @@
+{% extends 'base.html' %}
 {% load static %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login | ServiceFinder KH</title>
-    <link rel="icon" href="{% static 'asset/images/logo.jpg' %}" />
-    <link rel="stylesheet" href="{% static 'css/login.css' %}" />
-  </head>
-  <body>
-    <main class="split-screen">
-      <div class="wrapped">
-        <!-- Left Section -->
-        <section class="left">
-          <header class="brand-header">
-            <a href="{% url 'index' %}" class="brand-link">
-              <div class="brand-title">
-                <img
-                  class="logo-login"
-                  src="{% static 'asset/images/logo.jpg' %}"
-                  alt="logo"
-                />
-                <h2 class="brand-name">ServiceFinder <span>KH</span></h2>
-                <h3 class="brand-sub">Your Trusted Service Provider...</h3>
-              </div>
-            </a>
-          </header>
-          <!-- Welcome Message -->
-          <div class="welcome">
-            <h2>Welcome Back!</h2>
-            <p>Login to your account</p>
-          </div>
-          <!-- Login Form -->
-          <form action="{% url 'index' %}" class="login-form">
-            <div class="input-group">
-              <label for="username">Username</label>
-              <input
-                type="text"
-                id="username"
-                name="username"
-                placeholder="Enter your username"
-                autocomplete="username"
-                required
-              />
-            </div>
-            <div class="input-group">
-              <label for="password">Password</label>
-              <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                required
-              />
-            </div>
-            <button type="submit" class="button-login">Login</button>
-            <p class="form-footer">
-              Don't have an account? <a href="{% url 'register' %}">Sign up</a>
-            </p>
-          </form>
-          <div class="back-home">
-            <a class="Back-home" href="{% url 'index' %}">&larr; Back to Home</a>
-          </div>
-        </section>
-        <!-- Right Secsion -->
-        <section class="right">
-          <div class="right-container">
-            <img src="{% static 'asset/images/hero-squad.png' %}" alt="right-container" />
-          </div>
-        </section>
-      </div>
-    </main>
 
-    <script src="{% static 'js/main.js' %}"></script>
-    <script src="{% static 'js/auth.js' %}"></script>
-  </body>
-</html>
+{% block title %}Login | ServiceFinder KH{% endblock %}
+
+{% block base_css %}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}" />
+{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block content %}
+<main class="split-screen">
+  <div class="wrapped">
+    <!-- Left Section -->
+    <section class="left">
+      <header class="brand-header">
+        <a href="{% url 'index' %}" class="brand-link">
+          <div class="brand-title">
+            <img
+              class="logo-login"
+              src="{% static 'asset/images/logo.jpg' %}"
+              alt="logo"
+            />
+            <h2 class="brand-name">ServiceFinder <span>KH</span></h2>
+            <h3 class="brand-sub">Your Trusted Service Provider...</h3>
+          </div>
+        </a>
+      </header>
+      <!-- Welcome Message -->
+      <div class="welcome">
+        <h2>Welcome Back!</h2>
+        <p>Login to your account</p>
+      </div>
+      <!-- Login Form -->
+      <form action="{% url 'login' %}" method="post" class="login-form">
+        {% csrf_token %}
+        <div class="input-group">
+          <label for="username">Username or Email</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username or email"
+            autocomplete="username"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <button type="submit" class="button-login">Login</button>
+        <p class="form-footer">
+          Don't have an account? <a href="{% url 'register' %}">Sign up</a>
+        </p>
+      </form>
+      <div class="back-home">
+        <a class="Back-home" href="{% url 'index' %}">&larr; Back to Home</a>
+      </div>
+    </section>
+    <!-- Right Section -->
+    <section class="right">
+      <div class="right-container">
+        <img src="{% static 'asset/images/hero-squad.png' %}" alt="right-container" />
+      </div>
+    </section>
+  </div>
+</main>
+{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}
